@@ -1,0 +1,466 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FieldScope · Research data explorer demo · Northwest Methods</title>
+<meta name="description" content="FieldScope: a browser-based research data explorer. Load a CSV to check data quality, summarize every column, compare groups and chart trends. A Northwest Methods prototype.">
+<meta name="theme-color" content="#0F3D47">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230F3D47'/%3E%3Cpath d='M5 24 13 10l4 6 3-4 7 12z' fill='%23EEF1EC'/%3E%3C/svg%3E">
+<style>
+:root{--ever:#1F3A2E;--ocean:#0F3D47;--teal:#2C6E6A;--moss:#5F7A4E;--mist:#EEF1EC;--sand:#E9E3D6;--paper:#F7F6F1;--ink:#232826;--stone:#5E6862;--line:#d9ddd6;--warn:#9a6b17;--warn-bg:#f7eed9;--bad:#a8432f;--bad-bg:#f8e6e0;--ok:#2f7a55;--ok-bg:#e3f1e8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+button,select,input{font:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.bar{background:var(--ocean);color:#fff}
+.bar .in{max-width:1200px;margin:0 auto;padding:12px 22px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px}
+.logo small{font-weight:500;color:#a9c9cc;font-size:13px}
+.bar a{color:#cfe2e3;font-size:13px;margin-left:auto;text-decoration:none}
+.bar a:hover{color:#fff}
+main{max-width:1200px;margin:0 auto;padding:22px}
+.top{display:flex;gap:14px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;margin-bottom:14px}
+.top h1{margin:0 0 4px;font-size:22px}
+.top p{margin:0;color:var(--stone);max-width:64ch}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.btn,select{border:1px solid var(--line);background:#fff;border-radius:9px;padding:9px 12px;color:var(--ink)}
+.btn:hover{background:var(--mist)}
+.btn.primary{background:var(--ocean);border-color:var(--ocean);color:#fff;font-weight:600}
+.drop{border:1.5px dashed var(--line);border-radius:12px;padding:12px 14px;margin-bottom:14px;color:var(--stone);font-size:13px;background:#fff}
+.drop.over{border-color:var(--teal);background:var(--mist)}
+.note{background:var(--sand);border-radius:10px;padding:9px 13px;font-size:13px;color:#5b4f37;margin-bottom:14px}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:14px}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:13px 15px}
+.card .k{font-size:12px;color:var(--stone);font-weight:600}
+.card .v{font-size:24px;font-weight:700;letter-spacing:-.02em}
+.card .s{font-size:12px;color:var(--stone)}
+.panel{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:14px}
+.panel h2{margin:0 0 10px;font-size:15px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.panel h2 .muted{font-weight:400}
+.issues{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:13.5px}
+.issues li{display:flex;gap:8px;align-items:flex-start;padding:7px 10px;border-radius:8px}
+.issues .warn{background:var(--warn-bg);color:#6b4a0f}
+.issues .bad{background:var(--bad-bg);color:#7a2f20}
+.issues .ok{background:var(--ok-bg);color:#1f5a3d}
+.filters{display:flex;gap:14px;flex-wrap:wrap;align-items:center;font-size:13px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 11px;font-size:13px;color:var(--stone);display:inline-flex;gap:6px;align-items:center}
+.chip[aria-pressed="true"]{border-color:var(--ocean);color:var(--ink);background:var(--mist)}
+.chip i{width:9px;height:9px;border-radius:50%;display:inline-block}
+.filters input[type=date]{border:1px solid var(--line);border-radius:8px;padding:6px 8px}
+.chartbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:10px;font-size:13px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:9px;overflow:hidden}
+.seg button{border:0;background:#fff;padding:7px 12px;color:var(--stone);font-size:13px}
+.seg button[aria-pressed="true"]{background:var(--ocean);color:#fff}
+.chart{width:100%;overflow:hidden}
+.chart svg{display:block;width:100%;height:auto}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--stone);margin-top:6px}
+.legend i{width:10px;height:10px;border-radius:50%;display:inline-block;margin-right:5px;vertical-align:-1px}
+.stat-line{font-size:13px;color:var(--stone);margin-top:6px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;font-size:12px;color:var(--stone);font-weight:600;padding:7px 9px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:8px 9px;border-bottom:1px solid #eceee9;white-space:nowrap}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.type{font-size:11px;font-weight:700;padding:2px 7px;border-radius:999px;background:var(--mist);color:var(--spruce,#2E4A3B)}
+.scroll{overflow-x:auto}
+.two{display:grid;grid-template-columns:1.4fr 1fr;gap:14px}
+.two>*{min-width:0}
+.chartbar select{max-width:100%}
+.muted{color:var(--stone)}
+@media (max-width:900px){.grid4{grid-template-columns:1fr 1fr}.two{grid-template-columns:1fr}}
+@media (max-width:480px){main{padding:14px}.card .v{font-size:20px}}
+</style>
+</head>
+<body>
+<header class="bar"><div class="in">
+  <div class="logo"><svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#2C6E6A"/><path d="M6 22l6-7 5 4 9-10" fill="none" stroke="#EEF1EC" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>FieldScope <small>research data explorer</small></div>
+  <a href="/#work">← Northwest Methods</a>
+</div></header>
+<main>
+  <div class="top">
+    <div>
+      <h1 id="dsName">Dataset</h1>
+      <p>Load a CSV and FieldScope checks it for problems, summarizes every column, and charts trends and relationships. Everything runs in your browser; files never leave your device.</p>
+    </div>
+    <div class="actions">
+      <label class="btn primary">Open CSV<input type="file" id="file" accept=".csv,text/csv,.tsv,text/tab-separated-values" hidden></label>
+      <button class="btn" id="sampleBtn" type="button">Reload sample</button>
+      <button class="btn" id="exportBtn" type="button">Export filtered CSV</button>
+      <button class="btn" id="reportBtn" type="button">Summary (.md)</button>
+    </div>
+  </div>
+  <div class="drop" id="drop">Or drop a .csv file here. The first row should hold column names.</div>
+  <div class="note" id="srcNote">Sample data: synthetic weekly stream-monitoring readings for four Oregon river sites, generated for this demo with a few deliberate problems (missing values, a duplicate row and sensor spikes).</div>
+
+  <section class="grid4" id="cards" aria-label="Dataset summary"></section>
+
+  <section class="panel" aria-labelledby="qTitle">
+    <h2 id="qTitle">Data quality</h2>
+    <ul class="issues" id="issues"></ul>
+  </section>
+
+  <section class="panel" aria-labelledby="fTitle">
+    <h2 id="fTitle">Filters <span class="muted" id="fCount"></span></h2>
+    <div class="filters" id="filters"></div>
+  </section>
+
+  <div class="two">
+    <section class="panel" aria-labelledby="cTitle">
+      <h2 id="cTitle">Chart</h2>
+      <div class="chartbar">
+        <div class="seg" role="group" aria-label="Chart type" id="chartType">
+          <button type="button" data-t="time" aria-pressed="true">Over time</button>
+          <button type="button" data-t="scatter">Relationship</button>
+          <button type="button" data-t="hist">Distribution</button>
+        </div>
+        <label>Y <select id="ySel" aria-label="Y measure"></select></label>
+        <label id="xWrap" hidden>X <select id="xSel" aria-label="X measure"></select></label>
+      </div>
+      <div class="chart" id="chart" role="img" aria-label="Chart"></div>
+      <div class="legend" id="legend"></div>
+      <div class="stat-line" id="statLine"></div>
+    </section>
+    <section class="panel" aria-labelledby="gTitle">
+      <h2 id="gTitle">By group <span class="muted" id="gMetric"></span></h2>
+      <div class="scroll"><table id="groupTable"></table></div>
+    </section>
+  </div>
+
+  <section class="panel" aria-labelledby="sTitle">
+    <h2 id="sTitle">Column summary <span class="muted">(filtered rows)</span></h2>
+    <div class="scroll"><table id="summary"></table></div>
+  </section>
+</main>
+
+<script>
+(() => {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const PALETTE = ['#2C6E6A', '#B9603F', '#5F7A4E', '#6E92B3', '#9a6b17', '#8a5a8a', '#3d5a80', '#7a7a2e'];
+  const NS = 'http://www.w3.org/2000/svg';
+  let ds = null;            // { name, columns:[{name,type}], rows:[{...}] }
+  let state = { groups: new Set(), from: '', to: '', chart: 'time', y: '', x: '' };
+
+  // ---------- sample data (synthetic, seeded so it is the same every time) ----------
+  function sample() {
+    let seed = 20260514;
+    const rand = () => { seed = (seed * 1664525 + 1013904223) % 4294967296; return seed / 4294967296; };
+    const gauss = () => { let u = 0, v = 0; while (!u) u = rand(); while (!v) v = rand(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); };
+    const sites = [
+      { name: 'McKenzie Upper', base: 8.5, amp: 4.0, flow: 1900 },
+      { name: 'McKenzie Lower', base: 11.0, amp: 6.0, flow: 3600 },
+      { name: 'Row River', base: 11.8, amp: 7.5, flow: 520 },
+      { name: 'Coast Fork', base: 12.6, amp: 8.0, flow: 700 }
+    ];
+    const rows = [];
+    const start = Date.UTC(2025, 0, 6);
+    for (let w = 0; w < 52; w++) {
+      const d = new Date(start + w * 7 * 864e5);
+      const season = Math.sin((w - 13) / 52 * 2 * Math.PI);      // peaks mid-summer
+      const storm = (w < 10 || w > 44) && rand() < 0.28 ? 1 : 0;
+      for (const s of sites) {
+        const temp = s.base + s.amp * season + gauss() * 0.6;
+        const flow = s.flow * (1.25 - 0.75 * season) * (storm ? 2.2 : 1) * (1 + gauss() * 0.08);
+        const doMg = 14.6 - 0.36 * temp + gauss() * 0.35;
+        const turb = Math.max(0.4, 1.6 + (storm ? 18 + rand() * 30 : 0) + (1 - season) * 1.2 + gauss() * 0.5);
+        rows.push({ site: s.name, date: d.toISOString().slice(0, 10), water_temp_c: +temp.toFixed(1), dissolved_oxygen_mg_l: +doMg.toFixed(2), turbidity_ntu: +turb.toFixed(1), flow_cfs: Math.round(flow) });
+      }
+    }
+    rows[37].dissolved_oxygen_mg_l = null; rows[90].water_temp_c = null; rows[91].water_temp_c = null; rows[150].flow_cfs = null;
+    rows[121].water_temp_c = 41.0;               // sensor spike
+    rows[166].dissolved_oxygen_mg_l = 0.2;       // sensor dropout
+    rows.splice(60, 0, { ...rows[59] });          // duplicate row
+    return { name: 'Stream monitoring 2025 (synthetic)', rows };
+  }
+
+  // ---------- CSV ----------
+  function parseCSV(text) {
+    const delim = (text.split('\n')[0].match(/\t/g) || []).length > (text.split('\n')[0].match(/,/g) || []).length ? '\t' : ',';
+    const out = []; let row = [], cell = '', q = false;
+    for (let i = 0; i < text.length; i++) {
+      const ch = text[i];
+      if (q) {
+        if (ch === '"') { if (text[i + 1] === '"') { cell += '"'; i++; } else q = false; }
+        else cell += ch;
+      } else if (ch === '"') q = true;
+      else if (ch === delim) { row.push(cell); cell = ''; }
+      else if (ch === '\n' || ch === '\r') { if (ch === '\r' && text[i + 1] === '\n') i++; row.push(cell); out.push(row); row = []; cell = ''; }
+      else cell += ch;
+    }
+    if (cell !== '' || row.length) { row.push(cell); out.push(row); }
+    const lines = out.filter(r => r.some(c => c.trim() !== ''));
+    if (lines.length < 2) throw new Error('The file needs a header row and at least one data row.');
+    const head = lines[0].map((h, i) => h.trim() || `column_${i + 1}`);
+    const seen = {}; const names = head.map(h => { seen[h] = (seen[h] || 0) + 1; return seen[h] > 1 ? `${h}_${seen[h]}` : h; });
+    return lines.slice(1).map(r => Object.fromEntries(names.map((n, i) => [n, r[i] === undefined ? '' : r[i].trim()])));
+  }
+  const MISSING = new Set(['', 'na', 'n/a', 'nan', 'null', 'none', '-', '—']);
+  function isMissing(v) { return v === null || v === undefined || (typeof v === 'string' && MISSING.has(v.trim().toLowerCase())); }
+  function toNum(v) { if (typeof v === 'number') return v; if (isMissing(v)) return null; const n = Number(String(v).replace(/,/g, '')); return Number.isFinite(n) ? n : NaN; }
+  function isDate(v) { return typeof v === 'string' && /^\d{4}-\d{2}-\d{2}/.test(v) && !isNaN(Date.parse(v)); }
+  function inferTypes(rows) {
+    const names = Object.keys(rows[0] || {});
+    return names.map(name => {
+      const vals = rows.map(r => r[name]).filter(v => !isMissing(v));
+      if (!vals.length) return { name, type: 'text' };
+      if (vals.every(v => !Number.isNaN(toNum(v)))) return { name, type: 'number' };
+      if (vals.every(isDate)) return { name, type: 'date' };
+      const distinct = new Set(vals).size;
+      return { name, type: distinct <= Math.max(12, vals.length * 0.2) ? 'category' : 'text' };
+    });
+  }
+  function load(name, rows) {
+    const columns = inferTypes(rows);
+    for (const r of rows) for (const c of columns) {
+      if (c.type === 'number') r[c.name] = toNum(r[c.name]);
+      else if (isMissing(r[c.name])) r[c.name] = null;
+    }
+    ds = { name, columns, rows };
+    const nums = numCols(), cat = catCol();
+    state = { groups: new Set(cat ? distinct(cat.name) : []), from: '', to: '', chart: dateCol() ? 'time' : 'scatter', y: nums[0]?.name || '', x: nums[1]?.name || nums[0]?.name || '' };
+    $('dsName').textContent = name;
+    buildControls(); renderAll();
+  }
+  const numCols = () => ds.columns.filter(c => c.type === 'number');
+  const catCol = () => ds.columns.find(c => c.type === 'category');
+  const dateCol = () => ds.columns.find(c => c.type === 'date');
+  const distinct = name => [...new Set(ds.rows.map(r => r[name]).filter(v => v !== null))].sort();
+
+  // ---------- stats ----------
+  function stats(values) {
+    const v = values.filter(x => typeof x === 'number' && Number.isFinite(x)).sort((a, b) => a - b);
+    const n = v.length; if (!n) return { n: 0 };
+    const mean = v.reduce((s, x) => s + x, 0) / n;
+    const sd = n > 1 ? Math.sqrt(v.reduce((s, x) => s + (x - mean) ** 2, 0) / (n - 1)) : 0;
+    const q = p => { const i = (n - 1) * p, lo = Math.floor(i), hi = Math.ceil(i); return v[lo] + (v[hi] - v[lo]) * (i - lo); };
+    return { n, mean, sd, min: v[0], max: v[n - 1], median: q(.5), q1: q(.25), q3: q(.75) };
+  }
+  function pearson(xs, ys) {
+    const pts = xs.map((x, i) => [x, ys[i]]).filter(([x, y]) => Number.isFinite(x) && Number.isFinite(y));
+    const n = pts.length; if (n < 3) return null;
+    const mx = pts.reduce((s, p) => s + p[0], 0) / n, my = pts.reduce((s, p) => s + p[1], 0) / n;
+    let sxy = 0, sxx = 0, syy = 0; for (const [x, y] of pts) { sxy += (x - mx) * (y - my); sxx += (x - mx) ** 2; syy += (y - my) ** 2; }
+    if (!sxx || !syy) return null;
+    const slope = sxy / sxx; return { r: sxy / Math.sqrt(sxx * syy), slope, intercept: my - slope * mx, n };
+  }
+  const fmt = (x, d) => x === undefined || x === null || !Number.isFinite(x) ? '—' : Math.abs(x) >= 1000 ? Math.round(x).toLocaleString() : x.toFixed(d ?? (Math.abs(x) >= 100 ? 0 : Math.abs(x) >= 10 ? 1 : 2));
+
+  // ---------- filtering ----------
+  function filtered() {
+    const cat = catCol(), dc = dateCol();
+    return ds.rows.filter(r => (!cat || state.groups.has(r[cat.name])) && (!dc || ((!state.from || (r[dc.name] || '') >= state.from) && (!state.to || (r[dc.name] || '') <= state.to))));
+  }
+
+  // ---------- quality ----------
+  function quality() {
+    const items = [];
+    const rows = ds.rows;
+    const keys = rows.map(r => JSON.stringify(ds.columns.map(c => r[c.name])));
+    const seen = new Map(); let dups = 0; const dupRows = [];
+    keys.forEach((k, i) => { if (seen.has(k)) { dups++; dupRows.push(i + 2); } else seen.set(k, i); });
+    if (dups) items.push(['bad', `${dups} duplicate row${dups > 1 ? 's' : ''} (file line ${dupRows.slice(0, 5).join(', ')}). Duplicates inflate averages; remove them before analysis.`]);
+    for (const c of ds.columns) {
+      const miss = rows.filter(r => r[c.name] === null || r[c.name] === undefined).length;
+      if (miss) items.push(['warn', `${c.name}: ${miss} missing value${miss > 1 ? 's' : ''} (${(miss / rows.length * 100).toFixed(1)}%).`]);
+      if (c.type === 'number') {
+        const st = stats(rows.map(r => r[c.name]));
+        const iqr = st.q3 - st.q1; const lo = st.q1 - 3 * iqr, hi = st.q3 + 3 * iqr;
+        const out = rows.map((r, i) => [r[c.name], i]).filter(([v]) => typeof v === 'number' && iqr > 0 && (v < lo || v > hi));
+        if (out.length && out.length <= Math.max(3, rows.length * 0.03)) items.push(['bad', `${c.name}: ${out.length} extreme value${out.length > 1 ? 's' : ''} (${out.slice(0, 3).map(([v, i]) => `${fmt(v)} on line ${i + 2}`).join(', ')}). Check whether these are real events or sensor and entry errors.`]);
+      }
+    }
+    if (!items.length) items.push(['ok', 'No duplicates, missing values or extreme outliers found.']);
+    return items;
+  }
+
+  // ---------- rendering ----------
+  function el(tag, attrs, ...kids) {
+    const n = document.createElement(tag);
+    if (attrs) for (const [k, v] of Object.entries(attrs)) { if (k === 'class') n.className = v; else if (k === 'text') n.textContent = v; else if (k.startsWith('on')) n.addEventListener(k.slice(2), v); else if (v !== undefined && v !== null) n.setAttribute(k, v); }
+    for (const kid of kids.flat()) if (kid !== null && kid !== undefined) n.append(kid.nodeType ? kid : document.createTextNode(String(kid)));
+    return n;
+  }
+  function s(tag, attrs, text) { const n = document.createElementNS(NS, tag); for (const [k, v] of Object.entries(attrs || {})) n.setAttribute(k, v); if (text !== undefined) n.textContent = text; return n; }
+  function groupColor(name) { const cat = catCol(); if (!cat) return PALETTE[0]; return PALETTE[distinct(cat.name).indexOf(name) % PALETTE.length]; }
+
+  function buildControls() {
+    const f = $('filters'); f.replaceChildren();
+    const cat = catCol(), dc = dateCol();
+    if (cat) {
+      const chips = el('div', { class: 'chips', role: 'group', 'aria-label': `Filter by ${cat.name}` });
+      for (const g of distinct(cat.name)) {
+        chips.append(el('button', { type: 'button', class: 'chip', 'aria-pressed': String(state.groups.has(g)), onclick: e => { state.groups.has(g) ? state.groups.delete(g) : state.groups.add(g); e.currentTarget.setAttribute('aria-pressed', String(state.groups.has(g))); renderAll(); } }, el('i', { style: `background:${groupColor(g)}` }), g));
+      }
+      f.append(el('span', { class: 'muted' }, cat.name), chips);
+    }
+    if (dc) {
+      const dates = ds.rows.map(r => r[dc.name]).filter(Boolean).sort();
+      const from = el('input', { type: 'date', 'aria-label': 'From date', min: dates[0], max: dates[dates.length - 1] });
+      const to = el('input', { type: 'date', 'aria-label': 'To date', min: dates[0], max: dates[dates.length - 1] });
+      from.addEventListener('change', () => { state.from = from.value; renderAll(); });
+      to.addEventListener('change', () => { state.to = to.value; renderAll(); });
+      f.append(el('span', { class: 'muted' }, dc.name), from, el('span', { class: 'muted' }, 'to'), to);
+    }
+    if (!cat && !dc) f.append(el('span', { class: 'muted' }, 'No category or date columns to filter by.'));
+    for (const id of ['ySel', 'xSel']) $(id).replaceChildren(...numCols().map(c => el('option', { value: c.name }, c.name)));
+    $('ySel').value = state.y; $('xSel').value = state.x;
+    for (const b of $('chartType').children) { b.setAttribute('aria-pressed', String(b.dataset.t === state.chart)); b.disabled = b.dataset.t === 'time' && !dc; }
+    $('xWrap').hidden = state.chart !== 'scatter';
+  }
+  function renderAll() {
+    const rows = filtered();
+    $('fCount').textContent = `· ${rows.length} of ${ds.rows.length} rows`;
+    const nums = numCols();
+    const missingCells = ds.rows.reduce((s, r) => s + ds.columns.filter(c => r[c.name] === null).length, 0);
+    const q = quality();
+    $('cards').replaceChildren(
+      card('Rows', ds.rows.length.toLocaleString(), `${rows.length.toLocaleString()} after filters`),
+      card('Columns', ds.columns.length, `${nums.length} numeric · ${ds.columns.length - nums.length} other`),
+      card('Missing cells', missingCells, `${(missingCells / (ds.rows.length * ds.columns.length) * 100).toFixed(1)}% of all values`),
+      card('Issues found', q.filter(i => i[0] !== 'ok').length, q.some(i => i[0] === 'bad') ? 'Review before analysis' : 'Looks clean'));
+    $('issues').replaceChildren(...q.map(([lvl, text]) => el('li', { class: lvl }, el('span', { 'aria-hidden': 'true' }, lvl === 'ok' ? '✓' : lvl === 'bad' ? '!' : '•'), el('span', {}, text))));
+    renderSummary(rows); renderChart(rows); renderGroups(rows);
+  }
+  function card(k, v, sub) { return el('div', { class: 'card' }, el('div', { class: 'k' }, k), el('div', { class: 'v' }, String(v)), el('div', { class: 's' }, sub)); }
+  function renderSummary(rows) {
+    const t = $('summary');
+    t.replaceChildren(el('thead', {}, el('tr', {}, ['Column', 'Type', 'Count', 'Missing', 'Mean', 'Median', 'Std dev', 'Min', 'Max', 'Shape'].map((h, i) => el('th', { class: i >= 2 && i <= 8 ? 'num' : '' }, h)))));
+    const body = el('tbody');
+    for (const c of ds.columns) {
+      const vals = rows.map(r => r[c.name]);
+      const miss = vals.filter(v => v === null || v === undefined).length;
+      if (c.type === 'number') {
+        const st = stats(vals);
+        body.append(el('tr', {}, el('td', {}, el('strong', {}, c.name)), el('td', {}, el('span', { class: 'type' }, 'number')), el('td', { class: 'num' }, st.n), el('td', { class: 'num' }, miss), ...[st.mean, st.median, st.sd, st.min, st.max].map(x => el('td', { class: 'num' }, fmt(x))), el('td', {}, spark(vals))));
+      } else {
+        const d = new Set(vals.filter(v => v !== null)).size;
+        const desc = c.type === 'date' ? (() => { const v = vals.filter(Boolean).sort(); return v.length ? `${v[0]} to ${v[v.length - 1]}` : ''; })() : `${d} distinct`;
+        body.append(el('tr', {}, el('td', {}, el('strong', {}, c.name)), el('td', {}, el('span', { class: 'type' }, c.type)), el('td', { class: 'num' }, vals.length - miss), el('td', { class: 'num' }, miss), el('td', { colspan: '5', class: 'muted' }, desc), el('td', {})));
+      }
+    }
+    t.append(body);
+  }
+  function histogram(values, bins) {
+    const v = values.filter(x => Number.isFinite(x)); if (!v.length) return { counts: [], min: 0, max: 0 };
+    const min = Math.min(...v), max = Math.max(...v), w = (max - min) / bins || 1;
+    const counts = new Array(bins).fill(0); for (const x of v) counts[Math.min(bins - 1, Math.floor((x - min) / w))]++;
+    return { counts, min, max, w };
+  }
+  function spark(values) {
+    const h = histogram(values, 14), W = 84, H = 22, m = Math.max(1, ...h.counts);
+    const svg = s('svg', { width: W, height: H, viewBox: `0 0 ${W} ${H}`, 'aria-hidden': 'true' });
+    h.counts.forEach((c, i) => svg.append(s('rect', { x: i * (W / 14) + .5, y: H - c / m * H, width: W / 14 - 1, height: Math.max(c ? 1 : 0, c / m * H), fill: '#2C6E6A', opacity: .75 })));
+    return svg;
+  }
+  function niceTicks(min, max, count = 5) {
+    if (min === max) { min -= 1; max += 1; }
+    const span = max - min, step0 = Math.pow(10, Math.floor(Math.log10(span / count))), err = span / count / step0;
+    const step = step0 * (err >= 7.5 ? 10 : err >= 3.5 ? 5 : err >= 1.5 ? 2 : 1);
+    const lo = Math.floor(min / step) * step, hi = Math.ceil(max / step) * step, out = [];
+    for (let v = lo; v <= hi + step / 2; v += step) out.push(+v.toFixed(10));
+    return out;
+  }
+  function frame(W, H, xTicks, yTicks, xLabel, yLabel, xFmt) {
+    const P = { l: 54, r: 14, t: 12, b: 40 };
+    const svg = s('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img' });
+    const X = v => P.l + (v - xTicks[0]) / (xTicks[xTicks.length - 1] - xTicks[0] || 1) * (W - P.l - P.r);
+    const Y = v => H - P.b - (v - yTicks[0]) / (yTicks[yTicks.length - 1] - yTicks[0] || 1) * (H - P.t - P.b);
+    const tickFmt = ticks => { const step = Math.abs((ticks[1] ?? ticks[0]) - ticks[0]) || 1; const dec = step >= 1 ? 0 : Math.min(4, Math.ceil(-Math.log10(step))); return v => Math.abs(v) >= 1000 ? Math.round(v).toLocaleString() : v.toFixed(dec); };
+    const yf = tickFmt(yTicks), xf = tickFmt(xTicks);
+    for (const t of yTicks) { svg.append(s('line', { x1: P.l, x2: W - P.r, y1: Y(t), y2: Y(t), stroke: '#e6e8e3' })); svg.append(s('text', { x: P.l - 8, y: Y(t) + 4, 'text-anchor': 'end', 'font-size': 11, fill: '#5E6862' }, yf(t))); }
+    if (!xFmt) for (const t of xTicks) svg.append(s('text', { x: X(t), y: H - P.b + 18, 'text-anchor': 'middle', 'font-size': 11, fill: '#5E6862' }, xf(t)));
+    svg.append(s('text', { x: (P.l + W - P.r) / 2, y: H - 4, 'text-anchor': 'middle', 'font-size': 12, fill: '#232826' }, xLabel));
+    const yl = s('text', { x: 14, y: (P.t + H - P.b) / 2, 'text-anchor': 'middle', 'font-size': 12, fill: '#232826', transform: `rotate(-90 14 ${(P.t + H - P.b) / 2})` }, yLabel); svg.append(yl);
+    return { svg, X, Y };
+  }
+  function renderChart(rows) {
+    const box = $('chart'); box.replaceChildren(); $('legend').replaceChildren(); $('statLine').textContent = '';
+    const W = 720, H = 340, cat = catCol(), dc = dateCol(), y = state.y;
+    if (!y) { box.append(el('p', { class: 'muted' }, 'No numeric columns to chart.')); return; }
+    const groups = cat ? distinct(cat.name).filter(g => state.groups.has(g)) : [null];
+    const rowsOf = g => g === null ? rows : rows.filter(r => r[cat.name] === g);
+    if (state.chart === 'time' && dc) {
+      const pts = rows.filter(r => r[dc.name] && Number.isFinite(r[y]));
+      if (!pts.length) { box.append(el('p', { class: 'muted' }, 'No data in this range.')); return; }
+      const ts = pts.map(r => Date.parse(r[dc.name])), ys = pts.map(r => r[y]);
+      const tmin = Math.min(...ts), tmax = Math.max(...ts);
+      const months = []; const d0 = new Date(tmin); d0.setUTCDate(1); for (let d = new Date(d0); d.getTime() <= tmax; d.setUTCMonth(d.getUTCMonth() + (tmax - tmin > 400 * 864e5 ? 3 : 2))) months.push(d.getTime());
+      const f = frame(W, H, [tmin, tmax], niceTicks(Math.min(...ys), Math.max(...ys)), dc.name, y, v => new Date(v).toLocaleDateString(undefined, { month: 'short', year: '2-digit', timeZone: 'UTC' }));
+      for (const m of months.filter(m => m >= tmin)) f.svg.append(s('text', { x: f.X(m), y: H - 22, 'text-anchor': 'middle', 'font-size': 11, fill: '#5E6862' }, new Date(m).toLocaleDateString(undefined, { month: 'short', year: '2-digit', timeZone: 'UTC' })));
+      for (const g of groups) {
+        const gp = rowsOf(g).filter(r => r[dc.name] && Number.isFinite(r[y])).sort((a, b) => a[dc.name] < b[dc.name] ? -1 : 1);
+        if (!gp.length) continue;
+        f.svg.append(s('path', { d: gp.map((r, i) => `${i ? 'L' : 'M'}${f.X(Date.parse(r[dc.name])).toFixed(1)},${f.Y(r[y]).toFixed(1)}`).join(''), fill: 'none', stroke: groupColor(g), 'stroke-width': 1.8, 'stroke-linejoin': 'round' }));
+      }
+      box.append(f.svg); box.setAttribute('aria-label', `${y} over time by ${cat ? cat.name : 'row'}`);
+      legend(groups);
+      const st = stats(ys); $('statLine').textContent = `${st.n} readings · mean ${fmt(st.mean)} · range ${fmt(st.min)} to ${fmt(st.max)}`;
+    } else if (state.chart === 'scatter') {
+      const x = state.x;
+      const pts = rows.filter(r => Number.isFinite(r[x]) && Number.isFinite(r[y]));
+      if (!pts.length) { box.append(el('p', { class: 'muted' }, 'No complete pairs to plot.')); return; }
+      const f = frame(W, H, niceTicks(Math.min(...pts.map(r => r[x])), Math.max(...pts.map(r => r[x]))), niceTicks(Math.min(...pts.map(r => r[y])), Math.max(...pts.map(r => r[y]))), x, y);
+      for (const r of pts) f.svg.append(s('circle', { cx: f.X(r[x]).toFixed(1), cy: f.Y(r[y]).toFixed(1), r: 3.2, fill: groupColor(cat ? r[cat.name] : null), 'fill-opacity': .7 }));
+      const p = pearson(pts.map(r => r[x]), pts.map(r => r[y]));
+      if (p) { const xs = pts.map(r => r[x]); const a = Math.min(...xs), b = Math.max(...xs); f.svg.append(s('line', { x1: f.X(a), y1: f.Y(p.intercept + p.slope * a), x2: f.X(b), y2: f.Y(p.intercept + p.slope * b), stroke: '#232826', 'stroke-width': 1.5, 'stroke-dasharray': '5 4' })); }
+      box.append(f.svg); box.setAttribute('aria-label', `${y} against ${x}`); legend(groups);
+      if (p) { const strength = Math.abs(p.r) >= .7 ? 'strong' : Math.abs(p.r) >= .4 ? 'moderate' : Math.abs(p.r) >= .2 ? 'weak' : 'little or no'; $('statLine').textContent = `Pearson r = ${p.r.toFixed(2)} (${strength} ${p.r < 0 ? 'negative' : 'positive'} relationship) · n = ${p.n} · each 1-unit rise in ${x} goes with ${p.slope >= 0 ? '+' : ''}${fmt(p.slope, 3)} in ${y}`; }
+    } else {
+      const vals = rows.map(r => r[y]).filter(Number.isFinite);
+      if (!vals.length) { box.append(el('p', { class: 'muted' }, 'No values to plot.')); return; }
+      const bins = Math.min(30, Math.max(8, Math.round(Math.sqrt(vals.length)))), h = histogram(vals, bins);
+      const f = frame(W, H, niceTicks(h.min, h.max), niceTicks(0, Math.max(...h.counts)), y, 'count');
+      h.counts.forEach((c, i) => { const x0 = f.X(h.min + i * h.w), x1 = f.X(h.min + (i + 1) * h.w); f.svg.append(s('rect', { x: x0 + .5, y: f.Y(c), width: Math.max(1, x1 - x0 - 1), height: f.Y(0) - f.Y(c), fill: '#2C6E6A', 'fill-opacity': .8 })); });
+      box.append(f.svg); box.setAttribute('aria-label', `Distribution of ${y}`);
+      const st = stats(vals); $('statLine').textContent = `median ${fmt(st.median)} · middle half ${fmt(st.q1)} to ${fmt(st.q3)} · std dev ${fmt(st.sd)}`;
+    }
+  }
+  function legend(groups) { if (groups[0] === null) return; $('legend').replaceChildren(...groups.map(g => el('span', {}, el('i', { style: `background:${groupColor(g)}` }), g))); }
+  function renderGroups(rows) {
+    const t = $('groupTable'), cat = catCol(), y = state.y;
+    $('gMetric').textContent = y ? `· ${y}` : '';
+    if (!cat || !y) { t.replaceChildren(el('tbody', {}, el('tr', {}, el('td', { class: 'muted' }, 'Needs a category column and a numeric column.')))); return; }
+    const all = stats(rows.map(r => r[y]));
+    t.replaceChildren(el('thead', {}, el('tr', {}, el('th', {}, cat.name), el('th', { class: 'num' }, 'n'), el('th', { class: 'num' }, 'Mean'), el('th', { class: 'num' }, 'Min'), el('th', { class: 'num' }, 'Max'), el('th', { class: 'num' }, 'vs all'))));
+    const body = el('tbody');
+    for (const g of distinct(cat.name).filter(g => state.groups.has(g))) {
+      const st = stats(rows.filter(r => r[cat.name] === g).map(r => r[y]));
+      const diff = st.n && all.mean ? (st.mean - all.mean) / Math.abs(all.mean) * 100 : NaN;
+      body.append(el('tr', {}, el('td', {}, el('span', { style: `display:inline-block;width:9px;height:9px;border-radius:50%;background:${groupColor(g)};margin-right:7px` }), g), el('td', { class: 'num' }, st.n || 0), el('td', { class: 'num' }, fmt(st.mean)), el('td', { class: 'num' }, fmt(st.min)), el('td', { class: 'num' }, fmt(st.max)), el('td', { class: 'num', style: `color:${diff > 0 ? '#B9603F' : '#2C6E6A'}` }, Number.isFinite(diff) ? `${diff > 0 ? '+' : ''}${diff.toFixed(0)}%` : '—')));
+    }
+    t.append(body);
+  }
+
+  // ---------- events ----------
+  $('chartType').addEventListener('click', e => { const b = e.target.closest('button[data-t]'); if (!b || b.disabled) return; state.chart = b.dataset.t; for (const x of $('chartType').children) x.setAttribute('aria-pressed', String(x === b)); $('xWrap').hidden = state.chart !== 'scatter'; renderAll(); });
+  $('ySel').addEventListener('change', e => { state.y = e.target.value; renderAll(); });
+  $('xSel').addEventListener('change', e => { state.x = e.target.value; renderAll(); });
+  async function openFile(file) {
+    if (!file) return;
+    if (file.size > 25 * 1024 * 1024) { alert('That file is over 25 MB. For a demo, try a smaller extract.'); return; }
+    try { const rows = parseCSV(await file.text()); load(file.name.replace(/\.(csv|tsv)$/i, ''), rows); $('srcNote').textContent = `Loaded ${file.name} on this device. Nothing was uploaded.`; }
+    catch (err) { alert(`Couldn't read that file: ${err.message}`); }
+  }
+  $('file').addEventListener('change', e => { openFile(e.target.files[0]); e.target.value = ''; });
+  const drop = $('drop');
+  ['dragenter', 'dragover'].forEach(t => document.addEventListener(t, e => { e.preventDefault(); drop.classList.add('over'); }));
+  ['dragleave', 'drop'].forEach(t => document.addEventListener(t, e => { e.preventDefault(); if (t === 'drop' || e.target === drop) drop.classList.remove('over'); }));
+  document.addEventListener('drop', e => openFile(e.dataTransfer?.files?.[0]));
+  $('sampleBtn').addEventListener('click', () => { const d = sample(); load(d.name, d.rows); $('srcNote').textContent = 'Sample data: synthetic weekly stream-monitoring readings for four Oregon river sites, generated for this demo with a few deliberate problems (missing values, a duplicate row and sensor spikes).'; });
+  function download(name, text, type) { const url = URL.createObjectURL(new Blob([text], { type })); const a = el('a', { href: url, download: name }); document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 1000); }
+  const cell = v => v === null || v === undefined ? '' : /[",\n]/.test(String(v)) ? `"${String(v).replace(/"/g, '""')}"` : String(v);
+  $('exportBtn').addEventListener('click', () => { const rows = filtered(); download(`${ds.name.replace(/[^\w-]+/g, '_')}_filtered.csv`, [ds.columns.map(c => cell(c.name)).join(','), ...rows.map(r => ds.columns.map(c => cell(r[c.name])).join(','))].join('\n'), 'text/csv'); });
+  $('reportBtn').addEventListener('click', () => {
+    const rows = filtered();
+    let md = `# Data summary: ${ds.name}\n\n_${new Date().toISOString().slice(0, 10)}_ · ${rows.length} of ${ds.rows.length} rows after filters\n\n## Data quality\n\n` + quality().map(([, t]) => `- ${t}`).join('\n') + '\n\n## Numeric columns\n\n| Column | n | Missing | Mean | Median | Std dev | Min | Max |\n| --- | --- | --- | --- | --- | --- | --- | --- |\n';
+    for (const c of numCols()) { const v = rows.map(r => r[c.name]); const st = stats(v); md += `| ${c.name} | ${st.n} | ${v.length - st.n} | ${fmt(st.mean)} | ${fmt(st.median)} | ${fmt(st.sd)} | ${fmt(st.min)} | ${fmt(st.max)} |\n`; }
+    download(`${ds.name.replace(/[^\w-]+/g, '_')}_summary.md`, md, 'text/markdown');
+  });
+
+  const d = sample(); load(d.name, d.rows);
+})();
+</script>
+</body>
+</html>

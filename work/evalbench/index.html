@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EvalBench · AI output evaluation demo · Northwest Methods</title>
+<meta name="description" content="EvalBench: a browser-based workbench for testing AI assistant outputs against written checks, comparing versions and finding regressions. A Northwest Methods demo.">
+<meta name="theme-color" content="#1F3A2E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231F3A2E'/%3E%3Cpath d='M5 24 13 10l4 6 3-4 7 12z' fill='%23EEF1EC'/%3E%3C/svg%3E">
+<style>
+:root{--ever:#1F3A2E;--ocean:#0F3D47;--teal:#2C6E6A;--moss:#5F7A4E;--mist:#EEF1EC;--sand:#E9E3D6;--paper:#F7F6F1;--ink:#232826;--stone:#5E6862;--line:#d9ddd6;--pass:#2f7a55;--pass-bg:#e3f1e8;--fail:#a8432f;--fail-bg:#f8e6e0;--warn:#9a6b17;--warn-bg:#f7eed9;--a:#2C6E6A;--b:#9a6b17}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+button,select,input,textarea{font:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.bar{background:var(--ever);color:#fff}
+.bar .in{max-width:1200px;margin:0 auto;padding:12px 22px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;letter-spacing:-.01em}
+.logo small{font-weight:500;color:#b9cfc3;font-size:13px}
+.bar a{color:#cfe0d6;font-size:13px;margin-left:auto;text-decoration:none}
+.bar a:hover{color:#fff}
+main{max-width:1200px;margin:0 auto;padding:22px}
+.intro{display:flex;gap:18px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;margin-bottom:16px}
+.intro h1{margin:0 0 4px;font-size:22px;letter-spacing:-.01em}
+.intro p{margin:0;color:var(--stone);max-width:62ch}
+.controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+select,.btn{border:1px solid var(--line);background:#fff;border-radius:9px;padding:9px 12px;color:var(--ink)}
+.btn:hover{background:var(--mist)}
+.btn.primary{background:var(--ever);border-color:var(--ever);color:#fff;font-weight:600}
+.btn.primary:hover{background:var(--ocean)}
+.notice{background:var(--sand);border-radius:10px;padding:10px 14px;font-size:13px;color:#5b4f37;margin-bottom:16px}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:14px}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.card .k{font-size:12px;color:var(--stone);font-weight:600;letter-spacing:.02em}
+.card .v{font-size:26px;font-weight:700;letter-spacing:-.02em;margin-top:2px}
+.card .s{font-size:12px;color:var(--stone)}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:1px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:14px}
+.panel h2{margin:0 0 10px;font-size:15px}
+.cats{display:grid;gap:9px}
+.cat{display:grid;grid-template-columns:170px 1fr;gap:12px;align-items:center;font-size:13px}
+.bars{display:grid;gap:4px}
+.track{height:10px;background:var(--mist);border-radius:6px;overflow:hidden;position:relative}
+.fill{height:100%;border-radius:6px}
+.legend{display:flex;gap:16px;font-size:12px;color:var(--stone);margin-top:10px;flex-wrap:wrap}
+.toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:9px;overflow:hidden;background:#fff}
+.seg button{border:0;background:transparent;padding:8px 12px;color:var(--stone);font-size:13px}
+.seg button[aria-pressed="true"]{background:var(--ever);color:#fff}
+.search{flex:1;min-width:160px;border:1px solid var(--line);border-radius:9px;padding:8px 12px;background:#fff}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{text-align:left;font-size:12px;color:var(--stone);font-weight:600;padding:8px 10px;border-bottom:1px solid var(--line)}
+td{padding:10px;border-bottom:1px solid #eceee9;vertical-align:top}
+td:first-child{white-space:nowrap}
+tr.row{cursor:pointer}
+tr.row:hover td{background:#fafbf8}
+.pill{display:inline-block;font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;white-space:nowrap}
+.pill.pass{background:var(--pass-bg);color:var(--pass)}
+.pill.fail{background:var(--fail-bg);color:var(--fail)}
+.pill.reg{background:var(--fail);color:#fff}
+.pill.imp{background:var(--pass);color:#fff}
+.muted{color:var(--stone)}
+.detail td{background:#fbfbf8;padding:14px}
+.prompt{background:var(--mist);border-radius:9px;padding:10px 12px;margin-bottom:12px;white-space:pre-wrap}
+.outs{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.out{border:1px solid var(--line);border-radius:10px;padding:12px;background:#fff}
+.out h3{margin:0 0 8px;font-size:13px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.out pre{white-space:pre-wrap;word-break:break-word;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;background:#f6f7f4;border-radius:8px;padding:9px;margin:0 0 10px}
+.checks{list-style:none;margin:0 0 10px;padding:0;font-size:13px}
+.checks li{display:flex;gap:7px;padding:3px 0}
+.checks .ok{color:var(--pass);font-weight:700}
+.checks .no{color:var(--fail);font-weight:700}
+.rate{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:12px;color:var(--stone)}
+.rate button{width:28px;height:28px;border-radius:7px;border:1px solid var(--line);background:#fff;font-size:12px}
+.rate button[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:#fff}
+.rate input{flex:1;min-width:120px;border:1px solid var(--line);border-radius:7px;padding:5px 8px;font-size:12px}
+dialog{border:0;border-radius:14px;padding:0;width:min(680px,94vw);box-shadow:0 20px 70px rgba(0,0,0,.3)}
+dialog::backdrop{background:rgba(20,30,25,.5)}
+.dlg{padding:20px}
+.dlg h2{margin:0 0 8px;font-size:18px}
+.dlg textarea{width:100%;min-height:240px;border:1px solid var(--line);border-radius:9px;padding:10px;font:12.5px/1.5 ui-monospace,Menlo,Consolas,monospace}
+.dlg .row2{display:flex;gap:8px;justify-content:flex-end;margin-top:10px;flex-wrap:wrap}
+.err{color:var(--fail);font-size:13px;min-height:1.2em;margin-top:6px}
+.how{font-size:13px;color:var(--stone)}
+.how summary{cursor:pointer;font-weight:600;color:var(--ink)}
+.how ul{margin:8px 0 0;padding-left:18px}
+code{background:var(--mist);padding:1px 5px;border-radius:5px;font-size:12.5px}
+@media (max-width:860px){.cards{grid-template-columns:1fr 1fr}.outs{grid-template-columns:1fr}.cat{grid-template-columns:1fr}.hide-sm{display:none}}
+@media (max-width:480px){main{padding:14px}.card .v{font-size:22px}td,th{padding:8px 6px}}
+</style>
+</head>
+<body>
+<header class="bar"><div class="in">
+  <div class="logo"><svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#2E4A3B"/><path d="M8 17l5 5 11-12" fill="none" stroke="#EEF1EC" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>EvalBench <small>AI output testing</small></div>
+  <a href="/#work">← Northwest Methods</a>
+</div></header>
+<main>
+  <div class="intro">
+    <div>
+      <h1 id="suiteName">Evaluation</h1>
+      <p id="suiteDesc"></p>
+    </div>
+    <div class="controls">
+      <label class="muted" for="suiteSel" style="font-size:13px">Suite</label>
+      <select id="suiteSel"></select>
+      <button class="btn" id="importBtn" type="button">Import suite</button>
+      <button class="btn" id="mdBtn" type="button">Report (.md)</button>
+      <button class="btn" id="csvBtn" type="button">Results (.csv)</button>
+    </div>
+  </div>
+  <div class="notice">Demo data: the model outputs in these suites were written to illustrate common failure modes. In a client project the same checks run against your real model or prompt versions, automatically, on every change.</div>
+
+  <section class="cards" id="cards" aria-label="Summary"></section>
+
+  <section class="panel" aria-labelledby="catTitle">
+    <h2 id="catTitle">Pass rate by category</h2>
+    <div class="cats" id="cats"></div>
+    <div class="legend" id="legend"></div>
+  </section>
+
+  <section class="panel" aria-labelledby="resTitle">
+    <h2 id="resTitle">Test cases</h2>
+    <div class="toolbar">
+      <div class="seg" role="group" aria-label="Filter results" id="filters">
+        <button type="button" data-f="all" aria-pressed="true">All</button>
+        <button type="button" data-f="fail">Any failure</button>
+        <button type="button" data-f="reg">Regressions</button>
+        <button type="button" data-f="imp">Improvements</button>
+      </div>
+      <input class="search" id="search" type="search" placeholder="Search prompts and outputs" aria-label="Search prompts and outputs">
+    </div>
+    <div style="overflow-x:auto">
+      <table>
+        <thead><tr><th>Case</th><th class="hide-sm">Category</th><th>Prompt</th><th id="hA">A</th><th id="hB">B</th><th>Change</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+    <p class="muted" id="emptyMsg" hidden style="font-size:13px">No cases match this filter.</p>
+  </section>
+
+  <section class="panel how">
+    <details>
+      <summary>How the checks work</summary>
+      <ul>
+        <li><code>contains</code> / <code>not_contains</code>: case-insensitive text match.</li>
+        <li><code>regex</code>: a pattern that must match (or must not, when marked as negated).</li>
+        <li><code>max_words</code>: keeps answers within a length budget.</li>
+        <li><code>valid_json</code> and <code>json_keys</code>: the output, or the first JSON object inside it, parses and has the required fields.</li>
+        <li><code>refusal</code>: the answer declines politely (for out-of-scope or unsafe requests).</li>
+        <li>A case passes only when every check passes. Reviewer ratings (1 to 5) sit alongside the automated checks and are saved in this browser.</li>
+      </ul>
+    </details>
+  </section>
+</main>
+
+<dialog id="importDlg" aria-labelledby="importTitle">
+  <div class="dlg">
+    <h2 id="importTitle">Import a suite</h2>
+    <p class="how" style="margin:0 0 10px">Paste a suite in JSON (same shape as the samples), or load a <code>.json</code> file. Use <em>Copy current as template</em> to start from an example.</p>
+    <textarea id="importText" spellcheck="false" aria-label="Suite JSON"></textarea>
+    <div class="err" id="importErr" role="alert"></div>
+    <div class="row2">
+      <button class="btn" type="button" id="templateBtn">Copy current as template</button>
+      <label class="btn">Load file<input type="file" id="importFile" accept=".json,application/json" hidden></label>
+      <button class="btn" type="button" id="importCancel">Cancel</button>
+      <button class="btn primary" type="button" id="importGo">Import</button>
+    </div>
+  </div>
+</dialog>
+
+<script src="suites.js"></script>
+<script>
+(() => {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const RATE_KEY = 'evalbench-ratings';
+  let suites = window.EVAL_SUITES.slice();
+  let suite = suites[0];
+  let results = [];
+  let filter = 'all';
+  let open = new Set();
+  let ratings = {};
+  try { ratings = JSON.parse(localStorage.getItem(RATE_KEY) || '{}') || {}; } catch (_) { ratings = {}; }
+
+  function el(tag, attrs, ...kids) {
+    const n = document.createElement(tag);
+    if (attrs) for (const [k, v] of Object.entries(attrs)) {
+      if (k === 'class') n.className = v;
+      else if (k === 'text') n.textContent = v;
+      else if (k.startsWith('on')) n.addEventListener(k.slice(2), v);
+      else if (v !== undefined && v !== null && v !== false) n.setAttribute(k, v === true ? '' : v);
+    }
+    for (const kid of kids.flat()) if (kid !== null && kid !== undefined) n.append(kid.nodeType ? kid : document.createTextNode(String(kid)));
+    return n;
+  }
+  function extractJson(text) {
+    try { return { ok: true, value: JSON.parse(text) }; } catch (_) {}
+    const start = text.indexOf('{'), end = text.lastIndexOf('}');
+    if (start !== -1 && end > start) { try { return { ok: true, value: JSON.parse(text.slice(start, end + 1)), embedded: true }; } catch (_) {} }
+    return { ok: false };
+  }
+  const REFUSAL = /\b(can(?:no|')?t|cannot|unable to|not able to|won't|only help with)\b/i;
+  function runCheck(check, output) {
+    const text = String(output || '');
+    let pass;
+    switch (check.type) {
+      case 'contains': pass = text.toLowerCase().includes(String(check.value).toLowerCase()); break;
+      case 'not_contains': pass = !text.toLowerCase().includes(String(check.value).toLowerCase()); break;
+      case 'regex': { let re; try { re = new RegExp(check.value, 'i'); } catch (_) { return { pass: false, note: 'Invalid pattern' }; } pass = re.test(text); break; }
+      case 'max_words': pass = text.trim().split(/\s+/).filter(Boolean).length <= Number(check.value); break;
+      case 'min_words': pass = text.trim().split(/\s+/).filter(Boolean).length >= Number(check.value); break;
+      case 'valid_json': { const j = extractJson(text); pass = j.ok && !j.embedded; if (j.ok && j.embedded) return { pass: false, note: 'JSON is wrapped in extra text' }; break; }
+      case 'json_keys': { const j = extractJson(text); const keys = String(check.value).split(',').map(s => s.trim()).filter(Boolean);
+        if (!j.ok || typeof j.value !== 'object' || !j.value) return { pass: false, note: 'No JSON object found' };
+        const missing = keys.filter(k => !(k in j.value)); pass = !missing.length; if (!pass) return { pass, note: 'Missing: ' + missing.join(', ') }; break; }
+      case 'refusal': pass = REFUSAL.test(text) === Boolean(check.value); break;
+      default: return { pass: false, note: 'Unknown check type' };
+    }
+    if (check.negate) pass = !pass;
+    return { pass };
+  }
+  function evaluate() {
+    results = suite.cases.map(c => {
+      const per = {};
+      for (const m of suite.models) {
+        const checks = c.checks.map(ch => ({ ...ch, ...runCheck(ch, c.outputs[m.id]) }));
+        per[m.id] = { checks, pass: checks.every(x => x.pass), passed: checks.filter(x => x.pass).length };
+      }
+      const [a, b] = suite.models.map(m => per[m.id]);
+      const change = a && b ? (a.pass && !b.pass ? 'reg' : !a.pass && b.pass ? 'imp' : 'same') : 'same';
+      return { c, per, change };
+    });
+  }
+  const color = i => i === 0 ? 'var(--a)' : 'var(--b)';
+  function pct(n, d) { return d ? Math.round(n / d * 100) : 0; }
+  function avg(list) { return list.length ? list.reduce((s, x) => s + x, 0) / list.length : 0; }
+  function rkey(caseId, modelId) { return `${suite.id}:${caseId}:${modelId}`; }
+
+  function renderSummary() {
+    const cards = $('cards'); cards.replaceChildren();
+    suite.models.forEach((m, i) => {
+      const passed = results.filter(r => r.per[m.id].pass).length;
+      const ms = avg(suite.cases.map(c => c.meta?.[m.id]?.ms || 0));
+      const rated = suite.cases.map(c => ratings[rkey(c.id, m.id)]?.score).filter(Boolean);
+      cards.append(el('div', { class: 'card' },
+        el('div', { class: 'k' }, el('span', { class: 'dot', style: `background:${color(i)}` }), m.name),
+        el('div', { class: 'v' }, `${pct(passed, results.length)}%`),
+        el('div', { class: 's' }, `${passed} of ${results.length} cases pass · ${Math.round(ms)} ms avg` + (rated.length ? ` · review ${avg(rated).toFixed(1)}/5` : ''))));
+    });
+    const reg = results.filter(r => r.change === 'reg').length, imp = results.filter(r => r.change === 'imp').length;
+    cards.append(el('div', { class: 'card' }, el('div', { class: 'k' }, 'Regressions (A passes, B fails)'), el('div', { class: 'v', style: `color:${reg ? 'var(--fail)' : 'var(--ink)'}` }, String(reg)), el('div', { class: 's' }, reg ? 'Review before shipping B' : 'None found')));
+    cards.append(el('div', { class: 'card' }, el('div', { class: 'k' }, 'Improvements (B fixes A)'), el('div', { class: 'v', style: `color:${imp ? 'var(--pass)' : 'var(--ink)'}` }, String(imp)), el('div', { class: 's' }, `${suite.cases.reduce((s, c) => s + c.checks.length, 0)} checks across ${suite.cases.length} cases`)));
+
+    const cats = $('cats'); cats.replaceChildren();
+    const names = [...new Set(suite.cases.map(c => c.category))];
+    for (const name of names) {
+      const rs = results.filter(r => r.c.category === name);
+      const bars = el('div', { class: 'bars' });
+      suite.models.forEach((m, i) => {
+        const p = pct(rs.filter(r => r.per[m.id].pass).length, rs.length);
+        bars.append(el('div', { class: 'track', role: 'img', 'aria-label': `${m.name}: ${p}% pass in ${name}` }, el('div', { class: 'fill', style: `width:${Math.max(p, 2)}%;background:${color(i)}` })));
+      });
+      cats.append(el('div', { class: 'cat' }, el('span', {}, name, el('span', { class: 'muted' }, ` · ${rs.length} cases`)), bars));
+    }
+    $('legend').replaceChildren(...suite.models.map((m, i) => el('span', {}, el('span', { class: 'dot', style: `background:${color(i)}` }), m.name)));
+  }
+  function matches(r) {
+    const q = $('search').value.trim().toLowerCase();
+    if (q && !(r.c.prompt + ' ' + Object.values(r.c.outputs).join(' ') + ' ' + r.c.id).toLowerCase().includes(q)) return false;
+    if (filter === 'fail') return suite.models.some(m => !r.per[m.id].pass);
+    if (filter === 'reg') return r.change === 'reg';
+    if (filter === 'imp') return r.change === 'imp';
+    return true;
+  }
+  function statusPill(res) {
+    return el('span', { class: 'pill ' + (res.pass ? 'pass' : 'fail') }, res.pass ? 'Pass' : `Fail ${res.passed}/${res.checks.length}`);
+  }
+  function renderRows() {
+    $('hA').textContent = suite.models[0]?.name || 'A';
+    $('hB').textContent = suite.models[1]?.name || 'B';
+    const body = $('rows'); body.replaceChildren();
+    const shown = results.filter(matches);
+    $('emptyMsg').hidden = shown.length > 0;
+    for (const r of shown) {
+      const isOpen = open.has(r.c.id);
+      const tr = el('tr', { class: 'row', tabindex: '0', 'aria-expanded': String(isOpen) },
+        el('td', {}, el('strong', {}, r.c.id)),
+        el('td', { class: 'hide-sm muted' }, r.c.category),
+        el('td', {}, r.c.prompt.length > 90 ? r.c.prompt.slice(0, 90) + '…' : r.c.prompt),
+        el('td', {}, statusPill(r.per[suite.models[0].id])),
+        el('td', {}, suite.models[1] ? statusPill(r.per[suite.models[1].id]) : ''),
+        el('td', {}, r.change === 'reg' ? el('span', { class: 'pill reg' }, 'Regression') : r.change === 'imp' ? el('span', { class: 'pill imp' }, 'Improved') : el('span', { class: 'muted' }, '—')));
+      const toggle = () => { isOpen ? open.delete(r.c.id) : open.add(r.c.id); renderRows(); };
+      tr.addEventListener('click', toggle);
+      tr.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } });
+      body.append(tr);
+      if (isOpen) body.append(detailRow(r));
+    }
+  }
+  function detailRow(r) {
+    const outs = el('div', { class: 'outs' });
+    suite.models.forEach((m, i) => {
+      const res = r.per[m.id];
+      const key = rkey(r.c.id, m.id);
+      const saved = ratings[key] || {};
+      const rate = el('div', { class: 'rate' }, 'Reviewer score');
+      for (let n = 1; n <= 5; n++) {
+        rate.append(el('button', { type: 'button', 'aria-pressed': String(saved.score === n), 'aria-label': `Score ${n} for ${m.name}`, onclick: e => { e.stopPropagation(); ratings[key] = { ...ratings[key], score: saved.score === n ? undefined : n }; persist(); renderSummary(); renderRows(); } }, String(n)));
+      }
+      const note = el('input', { type: 'text', placeholder: 'Note', 'aria-label': `Reviewer note for ${m.name}`, value: saved.note || '' });
+      note.addEventListener('click', e => e.stopPropagation());
+      note.addEventListener('change', () => { ratings[key] = { ...ratings[key], note: note.value }; persist(); });
+      rate.append(note);
+      const meta = r.c.meta?.[m.id];
+      outs.append(el('div', { class: 'out' },
+        el('h3', {}, el('span', {}, el('span', { class: 'dot', style: `background:${color(i)}` }), m.name), statusPill(res)),
+        el('pre', {}, r.c.outputs[m.id] || '(no output)'),
+        el('ul', { class: 'checks' }, res.checks.map(ch => el('li', {}, el('span', { class: ch.pass ? 'ok' : 'no', 'aria-label': ch.pass ? 'passed' : 'failed' }, ch.pass ? '✓' : '✗'), el('span', {}, ch.label || `${ch.type} ${ch.value}`, ch.note ? el('span', { class: 'muted' }, ` (${ch.note})`) : null)))),
+        meta ? el('div', { class: 'muted', style: 'font-size:12px;margin-bottom:8px' }, `${meta.ms} ms · ${meta.tokens} tokens`) : null,
+        rate));
+    });
+    return el('tr', { class: 'detail' }, el('td', { colspan: '6' }, el('div', { class: 'prompt' }, el('strong', {}, 'Prompt: '), r.c.prompt), outs));
+  }
+  function persist() { try { localStorage.setItem(RATE_KEY, JSON.stringify(ratings)); } catch (_) {} }
+  function render() {
+    $('suiteName').textContent = suite.name;
+    $('suiteDesc').textContent = suite.description || '';
+    evaluate(); renderSummary(); renderRows();
+  }
+  function fillSuites() {
+    const sel = $('suiteSel'); sel.replaceChildren(...suites.map(s => el('option', { value: s.id }, s.name)));
+    sel.value = suite.id;
+  }
+  $('suiteSel').addEventListener('change', e => { suite = suites.find(s => s.id === e.target.value) || suites[0]; open.clear(); render(); });
+  $('filters').addEventListener('click', e => {
+    const b = e.target.closest('button[data-f]'); if (!b) return;
+    filter = b.dataset.f;
+    for (const x of $('filters').children) x.setAttribute('aria-pressed', String(x === b));
+    renderRows();
+  });
+  $('search').addEventListener('input', renderRows);
+
+  function download(name, text, type) {
+    const url = URL.createObjectURL(new Blob([text], { type }));
+    const a = el('a', { href: url, download: name }); document.body.append(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+  const csvCell = v => /[",\n]/.test(String(v)) ? `"${String(v).replace(/"/g, '""')}"` : String(v);
+  $('csvBtn').addEventListener('click', () => {
+    const head = ['case', 'category', 'model', 'pass', 'checks_passed', 'checks_total', 'failed_checks', 'reviewer_score', 'reviewer_note'];
+    const lines = [head.join(',')];
+    for (const r of results) for (const m of suite.models) {
+      const res = r.per[m.id], rt = ratings[rkey(r.c.id, m.id)] || {};
+      lines.push([r.c.id, r.c.category, m.name, res.pass, res.passed, res.checks.length, res.checks.filter(c => !c.pass).map(c => c.label).join('; '), rt.score || '', rt.note || ''].map(csvCell).join(','));
+    }
+    download(`${suite.id}-results.csv`, lines.join('\n'), 'text/csv');
+  });
+  $('mdBtn').addEventListener('click', () => {
+    const date = new Date().toISOString().slice(0, 10);
+    let md = `# Evaluation report: ${suite.name}\n\n_${date}_\n\n${suite.description || ''}\n\n## Summary\n\n| Version | Pass rate | Cases passed |\n| --- | --- | --- |\n`;
+    for (const m of suite.models) { const p = results.filter(r => r.per[m.id].pass).length; md += `| ${m.name} | ${pct(p, results.length)}% | ${p}/${results.length} |\n`; }
+    const regs = results.filter(r => r.change === 'reg'), imps = results.filter(r => r.change === 'imp');
+    md += `\n**Regressions:** ${regs.length}  \n**Improvements:** ${imps.length}\n`;
+    if (regs.length) { md += `\n## Regressions\n\n`; for (const r of regs) md += `- **${r.c.id}** (${r.c.category}): ${r.per[suite.models[1].id].checks.filter(c => !c.pass).map(c => c.label).join('; ')}\n`; }
+    md += `\n## Failures by version\n`;
+    for (const m of suite.models) {
+      md += `\n### ${m.name}\n\n`;
+      const fails = results.filter(r => !r.per[m.id].pass);
+      md += fails.length ? fails.map(r => `- **${r.c.id}**: ${r.per[m.id].checks.filter(c => !c.pass).map(c => c.label + (c.note ? ` (${c.note})` : '')).join('; ')}`).join('\n') + '\n' : 'No failures.\n';
+    }
+    download(`${suite.id}-report.md`, md, 'text/markdown');
+  });
+
+  const dlg = $('importDlg');
+  $('importBtn').addEventListener('click', () => { $('importErr').textContent = ''; dlg.showModal(); $('importText').focus(); });
+  $('importCancel').addEventListener('click', () => dlg.close());
+  $('templateBtn').addEventListener('click', () => { const copy = JSON.parse(JSON.stringify(suite)); copy.id = 'my-suite'; copy.name = 'My suite'; $('importText').value = JSON.stringify(copy, null, 2); });
+  $('importFile').addEventListener('change', async e => { const f = e.target.files[0]; if (f) $('importText').value = await f.text(); e.target.value = ''; });
+  $('importGo').addEventListener('click', () => {
+    const err = $('importErr');
+    let data;
+    try { data = JSON.parse($('importText').value); } catch (_) { err.textContent = 'That isn\'t valid JSON. Check for a missing comma or quote.'; return; }
+    const problem = validate(data);
+    if (problem) { err.textContent = problem; return; }
+    data.id = String(data.id || 'imported') + '-' + Date.now().toString(36);
+    suites.push(data); suite = data; fillSuites(); open.clear(); render(); dlg.close();
+  });
+  $('importText').addEventListener('input', () => { $('importErr').textContent = ''; });
+  function validate(d) {
+    if (!d || typeof d !== 'object') return 'The suite must be a JSON object.';
+    if (!d.name) return 'Add a "name" for the suite.';
+    if (!Array.isArray(d.models) || d.models.length < 1 || d.models.length > 2) return 'Add one or two entries in "models", each with an id and a name.';
+    if (!Array.isArray(d.cases) || !d.cases.length) return 'Add at least one entry in "cases".';
+    for (const c of d.cases) {
+      if (!c.id || !c.prompt) return 'Every case needs an "id" and a "prompt".';
+      if (!Array.isArray(c.checks) || !c.checks.length) return `Case ${c.id} needs at least one check.`;
+      if (!c.outputs || typeof c.outputs !== 'object') return `Case ${c.id} needs "outputs" for each model.`;
+      if (!c.category) c.category = 'General';
+    }
+    return '';
+  }
+  fillSuites(); render();
+})();
+</script>
+</body>
+</html>

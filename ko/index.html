@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Northwest Methods | 소프트웨어 개발 · AI 테스트 · 프로토타이핑 · 디자인</title>
+<meta name="description" content="Northwest Methods는 소프트웨어 개발, AI 도구 테스트, 연구·제품 프로토타이핑, UX 디자인과 제품 프레젠테이션을 제공하는 독립 소프트웨어 스튜디오입니다.">
+<meta property="og:title" content="Northwest Methods">
+<meta property="og:description" content="복잡한 문제, 실용적인 해결.">
+<link rel="alternate" hreflang="en" href="https://northwestmethods.com/">
+<link rel="alternate" hreflang="ko" href="https://northwestmethods.com/ko/">
+<link rel="alternate" hreflang="ja" href="https://northwestmethods.com/ja/">
+<link rel="alternate" hreflang="x-default" href="https://northwestmethods.com/">
+<link rel="canonical" href="https://northwestmethods.com/ko/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://northwestmethods.com/ko/">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://northwestmethods.com/img/coast-arch.webp">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ProfessionalService","name":"Northwest Methods",
+ "url":"https://northwestmethods.com/","email":"hello@northwestmethods.com",
+ "description":"Independent software studio: software development, AI tool testing and evaluation, research and product prototyping, and UX design and product presentation.",
+ "areaServed":["United States","South Korea","Worldwide"],
+ "address":{"@type":"PostalAddress","addressRegion":"OR","addressCountry":"US"},
+ "knowsAbout":["Software development","AI tool testing","AI model evaluation","Prototyping","UX design","Product presentation"]}
+</script>
+<meta name="theme-color" content="#1F3A2E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231F3A2E'/%3E%3Cpath d='M5 24 13 10l4 6 3-4 7 12z' fill='%23EEF1EC'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..700,50;1,9..144,300..700,50&family=Figtree:wght@400;500;600&family=Noto+Serif+KR:wght@300;400;500&family=Noto+Sans+KR:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="/img/hood-lake.webp">
+<style>
+:root{
+  --evergreen:#1F3A2E; --spruce:#2E4A3B; --moss:#5F7A4E;
+  --ocean:#0F3D47; --teal:#2C6E6A; --glacier:#6E92B3;
+  --mist:#EEF1EC; --sand:#E9E3D6; --paper:#F7F6F1; --basalt:#232826; --stone:#5E6862;
+  --line:rgba(35,40,38,.14);
+  --serif:"Fraunces",Georgia,"Times New Roman",serif;
+  --sans:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--basalt);font:17px/1.65 var(--sans);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:-.01em;margin:0;font-variation-settings:"SOFT" 50,"opsz" 96}
+.kicker{font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--teal);margin:0 0 12px}
+
+/* header */
+header{position:sticky;top:0;z-index:10;background:rgba(247,246,241,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--evergreen)}
+.brand b{font-family:var(--serif);font-weight:500;font-size:21px;letter-spacing:-.01em}
+.brand span{font-family:var(--serif);font-style:italic;font-weight:300;font-size:21px;color:var(--teal)}
+nav a{margin-left:30px;text-decoration:none;font-size:15px;font-weight:500;color:var(--stone)}
+nav a:hover{color:var(--evergreen)}
+nav a.cta{color:var(--evergreen);border-bottom:1.5px solid var(--moss);padding-bottom:2px}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1.2fr .8fr;gap:56px;align-items:center;padding-top:48px;padding-bottom:64px}
+.hero h1{font-size:clamp(42px,5.4vw,70px);line-height:1.03;color:var(--evergreen)}
+.hero h1 em{font-style:italic;font-weight:300;color:var(--teal)}
+.lede{font-size:19px;line-height:1.6;color:var(--stone);max-width:34em;margin:20px 0 28px}
+.btns{display:flex;gap:14px;flex-wrap:wrap}
+.btn{display:inline-block;padding:15px 26px;border-radius:999px;text-decoration:none;font-weight:600;font-size:16px;transition:background .2s,color .2s}
+.btn.solid{background:var(--evergreen);color:var(--paper)}
+.btn.solid:hover{background:var(--ocean)}
+.btn.line{border:1.5px solid var(--evergreen);color:var(--evergreen)}
+.btn.line:hover{background:var(--mist)}
+.hero-img{position:relative}
+.hero-img img{width:100%;max-height:520px;aspect-ratio:4/5;object-fit:cover;object-position:center 18%;border-radius:200px 200px 18px 18px}
+.hero-img::after{content:"";position:absolute;inset:auto -18px -18px auto;width:120px;height:120px;border:1.5px solid var(--moss);border-radius:50%;z-index:-1}
+
+/* services */
+.services{background:var(--mist);padding:72px 0}
+.head{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end;margin-bottom:32px}
+.head h2{font-size:clamp(30px,3.4vw,42px);line-height:1.1;color:var(--evergreen)}
+.head p{margin:0;color:var(--stone);font-size:17px}
+.svc{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line)}
+.svc article{padding:26px 32px 28px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:64px 1fr;gap:6px 18px}
+.svc article:nth-child(odd){border-right:1px solid var(--line)}
+.svc article:nth-child(even){padding-left:32px}
+.num{font-family:var(--serif);font-style:italic;font-weight:300;font-size:30px;line-height:1;color:var(--moss);grid-row:span 2}
+.svc h3{font-size:23px;color:var(--evergreen);line-height:1.2}
+.svc p{margin:0;color:var(--stone)}
+
+/* work */
+.work{padding:72px 0}
+.projects{display:grid;grid-template-columns:1fr 1fr;gap:28px 32px}
+.project{display:flex;flex-direction:column}
+.shot{display:block;border-radius:16px;overflow:hidden;background:var(--mist);border:1px solid var(--line);box-shadow:0 18px 40px -24px rgba(31,58,46,.35);transition:transform .25s ease,box-shadow .25s ease}
+.shot:hover{transform:translateY(-4px);box-shadow:0 26px 50px -24px rgba(31,58,46,.45)}
+.shot img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top left}
+.project h3{font-size:25px;color:var(--evergreen);margin:18px 0 6px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.kind{font-family:var(--sans);font-size:11.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--teal);border:1px solid rgba(44,110,106,.35);border-radius:999px;padding:2px 9px}
+.project h3 small{font-family:var(--sans);font-size:14px;font-weight:500;color:var(--stone);margin-left:8px;letter-spacing:0}
+.project p{color:var(--stone);margin:0 0 12px;font-size:16px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px;padding:0;list-style:none}
+.tags li{font-size:12.5px;font-weight:500;color:var(--spruce);background:var(--mist);border-radius:999px;padding:5px 12px}
+.project .btn{align-self:flex-start;padding:10px 20px;font-size:14.5px;margin-top:auto}
+.note{margin-top:28px;font-size:14px;color:var(--stone)}
+
+/* photo band */
+.band{height:min(42vh,380px);position:relative;overflow:hidden}
+.band img{width:100%;height:100%;object-fit:cover;object-position:center 60%}
+.band blockquote{position:absolute;left:0;right:0;bottom:0;margin:0;padding:48px 0 26px;background:linear-gradient(transparent,rgba(15,61,71,.78))}
+.band blockquote p{margin:0;font-family:var(--serif);font-style:italic;font-weight:300;font-size:clamp(24px,3vw,36px);color:#fff;max-width:22em}
+
+/* approach */
+.approach{background:var(--ocean);color:#E4EEEC;padding:72px 0}
+.approach .grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px;align-items:start}
+.approach .kicker{color:#9CC5BE}
+.approach h2{font-size:clamp(30px,3.4vw,42px);line-height:1.1;color:#fff}
+.approach .intro{color:#B9CFCB;margin:16px 0 26px;font-size:17px}
+.approach .pic img{border-radius:18px;aspect-ratio:4/3;object-fit:cover;width:100%}
+ol.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+ol.steps li{counter-increment:s;display:grid;grid-template-columns:60px 1fr;padding:18px 0;border-top:1px solid rgba(255,255,255,.16)}
+ol.steps li:last-child{border-bottom:1px solid rgba(255,255,255,.16)}
+ol.steps li::before{content:counter(s,decimal-leading-zero);font-family:var(--serif);font-style:italic;font-weight:300;font-size:28px;color:#9CC5BE;line-height:1.1}
+ol.steps h3{font-size:21px;color:#fff;margin-bottom:4px}
+ol.steps p{margin:0;color:#B9CFCB}
+
+/* terms */
+.terms{background:var(--sand);padding:64px 0}
+.terms ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.terms li{background:var(--paper);border-radius:12px;padding:16px 18px 16px 48px;position:relative;font-size:15.5px;line-height:1.5}
+.terms li::before{content:"";position:absolute;left:20px;top:22px;width:14px;height:8px;border-left:2px solid var(--teal);border-bottom:2px solid var(--teal);transform:rotate(-45deg)}
+
+/* about */
+.about{padding:72px 0}
+.about .grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:center}
+.about img{border-radius:18px 18px 160px 18px;aspect-ratio:4/3.4;object-fit:cover;width:100%}
+.about h2{font-size:clamp(30px,3.4vw,42px);line-height:1.1;color:var(--evergreen);margin-bottom:16px}
+.about p{color:var(--stone);margin:0 0 14px;font-size:17px}
+
+/* contact */
+.contact{background:var(--evergreen);color:var(--mist);padding:72px 0;text-align:center}
+.contact .kicker{color:#A9C29A}
+.contact h2{font-size:clamp(34px,4.4vw,56px);line-height:1.06;color:#fff}
+.contact h2 em{font-style:italic;font-weight:300;color:#A9C29A}
+.contact p{color:#C7D3C9;max-width:32em;margin:16px auto 26px;font-size:17px}
+.contact .btn.solid{background:var(--paper);color:var(--evergreen)}
+.contact .btn.solid:hover{background:var(--mist)}
+.mail{display:block;margin-top:18px;font-family:var(--serif);font-style:italic;font-size:22px;color:#fff;text-decoration-color:rgba(255,255,255,.4);text-underline-offset:5px}
+
+footer{background:var(--basalt);color:#9AA39D;font-size:14px;padding:26px 0}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+
+@media (max-width:900px){
+  .hero,.head,.approach .grid,.about .grid{grid-template-columns:1fr;gap:40px}
+  .hero{padding-top:28px;padding-bottom:48px}
+  .services,.work,.approach,.about,.contact{padding:52px 0}
+  .terms{padding:48px 0}
+  .head{margin-bottom:22px}
+  .hero-img{max-width:440px}.hero-img img{aspect-ratio:4/4.4}
+  .svc,.projects{grid-template-columns:1fr}
+  .svc article,.svc article:nth-child(even){padding:30px 0;border-right:0}
+  .approach .pic{display:none}
+  .terms ul{grid-template-columns:1fr}
+  nav a:not(.cta){display:none}
+  .about img{aspect-ratio:4/3}
+}
+.right{display:flex;align-items:center}
+.lang{display:flex;gap:2px;margin-left:22px;padding-left:18px;border-left:1px solid var(--line)}
+.lang a{padding:4px 7px;border-radius:6px;text-decoration:none;font-size:13px;font-weight:500;color:var(--stone)}
+.lang a:hover{color:var(--evergreen)}
+.lang a[aria-current]{color:var(--evergreen);background:var(--mist);font-weight:600}
+footer a{color:#C7CFCA;text-underline-offset:3px}
+@media (max-width:900px){.lang{margin-left:14px;padding-left:10px}.lang a{padding:4px 5px}}
+@media (max-width:420px){.brand span{display:none}.right nav a.cta{margin-left:0}}
+/* ko typography */
+:root{--serif:"Fraunces","Noto Serif KR",Georgia,serif;--sans:"Figtree","Noto Sans KR",system-ui,sans-serif}
+body{word-break:keep-all;line-height:1.75}
+h1,h2,h3{letter-spacing:0}
+.hero h1{font-size:clamp(36px,4.6vw,58px);line-height:1.2}
+.hero h1 em,.contact h2 em,.band blockquote p,.mail{font-style:normal}
+.head h2,.approach h2,.about h2{line-height:1.3}
+.kicker{letter-spacing:.06em}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="Northwest Methods 홈">
+      <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#1F3A2E"/><path d="M5 24 13 10l4 6 3-4 7 12z" fill="#EEF1EC"/></svg>
+      <b>Northwest</b><span>Methods</span>
+    </a>
+    <div class="right"><nav><a href="#services">서비스</a><a href="#work">작업</a><a href="#approach">진행 방식</a><a href="#about">소개</a><a class="cta" href="#contact">문의</a></nav><div class="lang" role="navigation" aria-label="Language"><a href="/" hreflang="en" lang="en">EN</a><a href="/ko/" hreflang="ko" lang="ko" aria-current="page">한국어</a><a href="/ja/" hreflang="ja" lang="ja">日本語</a></div></div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="wrap hero">
+    <div>
+      <h1>복잡한 문제,<br><em>실용적인 해결.</em></h1>
+      <p class="lede">아이디어를 실제로 작동하는 제품으로 만드는 팀을 위해 소프트웨어 개발, AI 도구 테스트, 프로토타이핑, 인터페이스 디자인을 제공합니다.</p>
+      <div class="btns"><a class="btn solid" href="#contact">프로젝트 문의하기</a><a class="btn line" href="#approach">진행 방식 보기</a></div>
+    </div>
+    <div class="hero-img"><img src="/img/hood-lake.webp" width="900" height="1600" alt="눈 덮인 산과 전나무 숲이 비치는 잔잔한 호수"></div>
+  </section>
+
+  <section id="services" class="services">
+    <div class="wrap">
+      <div class="head">
+        <div><p class="kicker">서비스</p><h2>네 가지 서비스</h2></div>
+        <p>이미 잘 작동하는 것을 바탕으로 만듭니다. 기존 모델, 코드, 프로토타입을 최대한 재사용해 예산이 정말 중요한 부분에 쓰이도록 합니다.</p>
+      </div>
+      <div class="svc">
+        <article><span class="num">01</span><h3>소프트웨어 개발</h3><p>맞춤형 웹·데스크톱 애플리케이션, 내부 도구, 기존 소프트웨어 확장을 테스트와 명확한 문서와 함께 제공합니다.</p></article>
+        <article><span class="num">02</span><h3>AI 도구 테스트·평가</h3><p>AI 도구와 모델 기반 기능을 체계적으로 테스트합니다. 테스트 계획, 출력 검토, 실패 사례, 그리고 바로 활용할 수 있는 이해하기 쉬운 보고서를 제공합니다.</p></article>
+        <article><span class="num">03</span><h3>연구·제품 프로토타이핑</h3><p>작동하는 모델, 개념 증명 또는 아이디어를 실제로 사용하고 테스트할 수 있는 프로토타입으로 만듭니다. 이미 작동하는 부분은 그대로 재사용합니다.</p></article>
+        <article><span class="num">04</span><h3>UX 디자인·제품 프레젠테이션</h3><p>앱·웹 인터페이스 디자인, 인터랙티브 목업, 그리고 제품을 명확하게 보여 주는 완성도 높은 데모와 프레젠테이션을 만듭니다.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="work" class="work">
+    <div class="wrap">
+      <div class="head">
+        <div><p class="kicker">작업</p><h2>직접 써 볼 수 있는 도구와 앱</h2></div>
+        <p>작업 방식을 보여 드리기 위해 직접 만들었습니다. 모두 샘플 데이터로 브라우저에서 실행되므로 가입 없이 바로 써 보실 수 있습니다. 데모 화면은 영어입니다.</p>
+      </div>
+      <div class="projects">
+        <article class="project">
+          <a class="shot" href="/work/evalbench/" aria-label="EvalBench 데모 열기"><img src="/img/work/evalbench.webp" width="1280" height="800" alt="두 버전의 고객 지원 어시스턴트를 비교하고 성능 저하를 강조한 EvalBench 화면" loading="lazy"></a>
+          <h3>EvalBench <span class="kind">도구</span></h3>
+          <p>출시 전에 AI 어시스턴트를 테스트하는 작업대입니다. 정확성, 안전성, 도구 호출, 어조에 대한 검사를 만들어 두 버전에 실행하고, 무엇이 좋아지고 무엇이 망가졌는지 정확히 확인합니다. 검토자 점수와 내보낼 수 있는 보고서도 제공합니다.</p>
+          <ul class="tags"><li>AI 평가</li><li>회귀 테스트</li><li>JSON 도구 호출</li><li>보고서</li></ul>
+          <a class="btn line" href="/work/evalbench/">도구 열기</a>
+        </article>
+        <article class="project">
+          <a class="shot" href="/work/fieldscope/" aria-label="FieldScope 데모 열기"><img src="/img/work/fieldscope.webp" width="1280" height="800" alt="네 개 하천 지점의 수온 추이와 그룹 요약을 보여 주는 FieldScope 화면" loading="lazy"></a>
+          <h3>FieldScope <span class="kind">프로토타입</span></h3>
+          <p>연구 데이터 탐색 도구입니다. CSV를 불러오면 중복, 누락, 의심스러운 측정값을 표시하고, 모든 열을 요약하며, 추세·분포·관계를 차트로 보여 줍니다. 모두 브라우저 안에서 처리되며 아무것도 업로드되지 않습니다.</p>
+          <ul class="tags"><li>연구 프로토타이핑</li><li>데이터 품질</li><li>통계</li><li>시각화</li></ul>
+          <a class="btn line" href="/work/fieldscope/">프로토타입 열기</a>
+        </article>
+        <article class="project">
+          <a class="shot" href="/work/our-kitchen/" aria-label="Our Kitchen 데모 열기"><img src="/img/work/our-kitchen.webp" width="1280" height="800" alt="지금 있는 재료로 바로 만들 수 있는 레시피를 보여 주는 Our Kitchen 앱" loading="lazy"></a>
+          <h3>Our Kitchen <small>우리 주방</small> <span class="kind">앱</span></h3>
+          <p>함께 사는 가족을 위한 영어·한국어 이중 언어 식재료·레시피 앱입니다. 선반에 무엇이 있는지 파악하고, 지금 만들 수 있는 레시피를 보여 주며, 요리하면 재료를 차감하고, 새 항목은 자동으로 번역합니다.</p>
+          <ul class="tags"><li>React &amp; TypeScript</li><li>Supabase</li><li>AI 번역</li><li>테마</li></ul>
+          <a class="btn line" href="/work/our-kitchen/">데모 체험하기</a>
+        </article>
+        <article class="project">
+          <a class="shot" href="/work/little-board/?demo" aria-label="Little Board 데모 열기"><img src="/img/work/little-board.webp" width="1280" height="760" alt="테마가 적용된 열로 구성된 작업 보드 Little Board" loading="lazy"></a>
+          <h3>Little Board <span class="kind">앱</span></h3>
+          <p>여러 기기에서 동기화되는 차분한 작업 보드입니다. 열을 추가하고 순서를 바꿀 수 있으며, 네 가지 테마와 한 손으로 쓰기 좋은 휴대폰 레이아웃을 갖췄습니다. 오프라인에서도 작동하고, 다른 기기에서 한 수정을 몰래 덮어쓰지 않습니다.</p>
+          <ul class="tags"><li>JavaScript</li><li>실시간 동기화</li><li>오프라인 우선</li><li>모바일 UI</li></ul>
+          <a class="btn line" href="/work/little-board/?demo">데모 체험하기</a>
+        </article>
+      </div>
+      <p class="note">데모는 샘플 또는 가상 데이터를 사용하며 브라우저에만 저장됩니다. 고객 작업은 기밀로 다루며 이곳에 공개하지 않습니다.</p>
+    </div>
+  </section>
+
+  <div class="band">
+    <img src="/img/coast-arch.webp" width="1700" height="1133" alt="숲이 우거진 해안의 바위 아치와 바다 위 바위 기둥">
+    <blockquote><div class="wrap"><p>지형을 억지로 바꾸지 않고, 지형에 맞게 만듭니다.</p></div></blockquote>
+  </div>
+
+  <section id="approach" class="approach">
+    <div class="wrap grid">
+      <div>
+        <p class="kicker">진행 방식</p>
+        <h2>첫 검토부터 인수인계까지, 명확한 과정</h2>
+        <p class="intro">모든 프로젝트는 같은 네 단계를 거치며, 유료 작업을 시작하기 전에 작업 범위와 인수 기준을 서면으로 합의합니다.</p>
+        <div class="pic"><img src="/img/coast-waves.webp" width="619" height="1100" alt="숲이 우거진 곶으로 밀려오는 파도"></div>
+      </div>
+      <ol class="steps">
+        <li><div><h3>진단</h3><p>기존 소프트웨어를 검토하고, 작동하는 기준 상태를 재현하고, 필요한 작업을 정확히 확인합니다.</p></div></li>
+        <li><div><h3>개발</h3><p>합의한 기능을 마일스톤 단위로 구현하며, 진행 상황을 직접 보고 검토하실 수 있습니다.</p></div></li>
+        <li><div><h3>검증</h3><p>서면으로 합의한 인수 기준에 따라 테스트한 뒤 결과를 함께 살펴봅니다.</p></div></li>
+        <li><div><h3>인수인계</h3><p>소스 코드, 실행 방법, 테스트 결과, 알려진 제한 사항을 모두 전달해 특정 업체에 묶이지 않도록 합니다.</p></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="terms">
+    <div class="wrap">
+      <div class="head">
+        <div><p class="kicker">함께 일하는 방식</p><h2>명확한 조건</h2></div>
+        <p>정해진 예산과 공식 구매 절차가 있는 연구 그룹과 소규모 팀에 맞췄습니다.</p>
+      </div>
+      <ul>
+        <li>서면 작업 명세서에 연결된 항목별 고정가 견적</li>
+        <li>서면 승인 전에는 작업도, 비용도 시작되지 않습니다</li>
+        <li>범위 변경은 먼저 가격을 정하고 서면으로 승인받습니다</li>
+        <li>Stripe를 통한 안전한 카드 결제 청구</li>
+        <li>연구 자산과 기존 지식재산은 고객의 소유로 남습니다</li>
+        <li>서면 승인 없이 기밀 코드나 데이터를 외부 AI 서비스로 보내지 않습니다</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="about" class="about">
+    <div class="wrap grid">
+      <img src="/img/canopy.webp" width="1200" height="800" alt="키 큰 상록수 숲 사이로 올려다본 하늘">
+      <div>
+        <p class="kicker">소개</p>
+        <h2>독립적으로, 책임감 있게</h2>
+        <p>Northwest Methods는 현직 소프트웨어 엔지니어가 운영하는 미국 오리건주의 독립 소프트웨어 스튜디오입니다.</p>
+        <p>엔지니어와 직접 일하기 때문에 실제로 작업하는 사람과 바로 이야기합니다. 중간 담당자도, 업무 전달 과정도, 가격에 붙는 간접비도 없습니다.</p>
+        <p>역량 소개서와 추천인 정보는 요청하시면 보내 드립니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <div class="wrap">
+      <p class="kicker">문의</p>
+      <h2>생각하고 계신 <em>프로젝트가 있나요?</em></h2>
+      <p>지금 가지고 계신 것과 필요한 것을 간단히 적어 보내 주세요. 영업일 기준 2일 이내에 다음 단계나 짧은 설명 미팅 일정을 회신해 드립니다.</p>
+      <a class="btn solid" href="mailto:hello@northwestmethods.com?subject=%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8%20%EB%AC%B8%EC%9D%98">이메일 보내기</a>
+      <a class="mail" href="mailto:hello@northwestmethods.com">hello@northwestmethods.com</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Northwest Methods · 미국 오리건주 · <a href="/privacy/">개인정보 처리방침 (영문)</a></span>
+    <span>소프트웨어 개발 · AI 테스트 · 프로토타이핑 · 디자인</span>
+  </div>
+</footer>
+</body>
+</html>

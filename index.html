@@ -7,6 +7,10 @@
 <meta name="description" content="Northwest Methods is an independent software studio in Oregon: software development, AI tool testing, research and product prototyping, and UX design and product presentation.">
 <meta property="og:title" content="Northwest Methods">
 <meta property="og:description" content="Complex problems. Practical solutions. An independent software studio in Oregon.">
+<link rel="alternate" hreflang="en" href="https://northwestmethods.com/">
+<link rel="alternate" hreflang="ko" href="https://northwestmethods.com/ko/">
+<link rel="alternate" hreflang="ja" href="https://northwestmethods.com/ja/">
+<link rel="alternate" hreflang="x-default" href="https://northwestmethods.com/">
 <link rel="canonical" href="https://northwestmethods.com/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://northwestmethods.com/">
@@ -65,8 +69,6 @@ nav a.cta{color:var(--evergreen);border-bottom:1.5px solid var(--moss);padding-b
 .btn.solid:hover{background:var(--ocean)}
 .btn.line{border:1.5px solid var(--evergreen);color:var(--evergreen)}
 .btn.line:hover{background:var(--mist)}
-.where{margin-top:28px;font-size:14px;color:var(--stone);display:flex;align-items:center;gap:10px}
-.where::before{content:"";width:28px;height:1px;background:var(--moss)}
 .hero-img{position:relative}
 .hero-img img{width:100%;max-height:520px;aspect-ratio:4/5;object-fit:cover;object-position:center 18%;border-radius:200px 200px 18px 18px}
 .hero-img::after{content:"";position:absolute;inset:auto -18px -18px auto;width:120px;height:120px;border:1.5px solid var(--moss);border-radius:50%;z-index:-1}
@@ -160,6 +162,14 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
   nav a:not(.cta){display:none}
   .about img{aspect-ratio:4/3}
 }
+.right{display:flex;align-items:center}
+.lang{display:flex;gap:2px;margin-left:22px;padding-left:18px;border-left:1px solid var(--line)}
+.lang a{padding:4px 7px;border-radius:6px;text-decoration:none;font-size:13px;font-weight:500;color:var(--stone)}
+.lang a:hover{color:var(--evergreen)}
+.lang a[aria-current]{color:var(--evergreen);background:var(--mist);font-weight:600}
+footer a{color:#C7CFCA;text-underline-offset:3px}
+@media (max-width:900px){.lang{margin-left:14px;padding-left:10px}.lang a{padding:4px 5px}}
+@media (max-width:420px){.brand span{display:none}.right nav a.cta{margin-left:0}}
 </style>
 </head>
 <body>
@@ -169,7 +179,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
       <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#1F3A2E"/><path d="M5 24 13 10l4 6 3-4 7 12z" fill="#EEF1EC"/></svg>
       <b>Northwest</b><span>Methods</span>
     </a>
-    <nav><a href="#services">Services</a><a href="#work">Work</a><a href="#approach">Approach</a><a href="#about">About</a><a class="cta" href="#contact">Contact</a></nav>
+    <div class="right"><nav><a href="#services">Services</a><a href="#work">Work</a><a href="#approach">Approach</a><a href="#about">About</a><a class="cta" href="#contact">Contact</a></nav><div class="lang" role="navigation" aria-label="Language"><a href="/" hreflang="en" lang="en" aria-current="page">EN</a><a href="/ko/" hreflang="ko" lang="ko">한국어</a><a href="/ja/" hreflang="ja" lang="ja">日本語</a></div></div>
   </div>
 </header>
 
@@ -303,7 +313,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 
 <footer>
   <div class="wrap">
-    <span>© 2026 Northwest Methods · Oregon, USA</span>
+    <span>© 2026 Northwest Methods · Oregon, USA · <a href="/privacy/">Privacy</a></span>
     <span>Software development · AI testing · Prototyping · Design</span>
   </div>
 </footer>

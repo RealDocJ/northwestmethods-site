@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ren Hollis · Chef · Sample website by Northwest Methods</title>
+<meta name="description" content="A sample promotional website by Northwest Methods for a fictional chef who cooks with fire and foraged Pacific Northwest ingredients.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#14110F">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2314110F'/%3E%3Cpath d='M16 5a11 11 0 1 0 10 6.5' fill='none' stroke='%23E2572B' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Space+Grotesk:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--coal:#14110F;--char:#1E1A17;--bone:#EDE6DA;--ash:#9C948A;--ember:#E2572B;--accent:#E2572B;--line:rgba(237,230,218,.16);
+  --serif:"Cormorant Garamond",Georgia,serif;--mono:"Space Grotesk",system-ui,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--coal);color:var(--bone);font:17px/1.6 var(--mono);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:-50%;z-index:60;pointer-events:none;opacity:.07;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+a{color:inherit}
+img{display:block;max-width:100%}
+button{font:inherit;cursor:pointer;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.demo{position:relative;z-index:70;background:#000;color:#a8a097;font-size:12.5px;text-align:center;padding:7px 12px;letter-spacing:.02em}
+.demo a{color:var(--bone)}
+.small{font-size:12.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--ash)}
+.wrap{max-width:1320px;margin:0 auto;padding:0 40px}
+
+/* nav */
+.nav{position:fixed;top:34px;left:0;right:0;z-index:50;mix-blend-mode:difference;color:#fff}
+.nav .wrap{display:flex;justify-content:space-between;align-items:center;height:64px}
+.nav a{text-decoration:none;font-size:13px;letter-spacing:.18em;text-transform:uppercase;margin-left:28px}
+.nav .mark{margin:0;font-family:var(--serif);font-size:24px;letter-spacing:.02em;text-transform:none;font-style:italic}
+
+/* intro */
+.intro{min-height:100vh;position:relative;display:grid;place-items:center;overflow:hidden;padding:120px 0 80px}
+.enso{position:absolute;width:min(78vmin,720px);aspect-ratio:1;left:50%;top:50%;transform:translate(-50%,-52%) rotate(-28deg)}
+.enso path{fill:none;stroke:var(--accent);stroke-width:5;stroke-linecap:round;stroke-dasharray:1800;stroke-dashoffset:1800;animation:draw 2.6s cubic-bezier(.6,.1,.2,1) .3s forwards;filter:url(#rough)}
+@keyframes draw{to{stroke-dashoffset:70}}
+.intro h1{position:relative;font-family:var(--serif);font-weight:300;font-size:clamp(84px,17vw,260px);line-height:.82;margin:0;text-align:center;letter-spacing:-.02em}
+.intro h1 i{display:block;font-weight:300;padding-left:.9em}
+.intro h1 span{display:block;opacity:0;transform:translateY(40px);animation:rise 1.2s cubic-bezier(.2,.7,.2,1) forwards}
+.intro h1 span:nth-child(2){animation-delay:.25s}
+@keyframes rise{to{opacity:1;transform:none}}
+.intro .tag{position:absolute;left:40px;bottom:44px;max-width:22em;font-family:var(--serif);font-size:22px;font-style:italic;color:var(--ash);line-height:1.35}
+.intro .scroll{position:absolute;right:40px;bottom:44px;writing-mode:vertical-rl;font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--ash);display:flex;align-items:center;gap:14px}
+.intro .scroll::after{content:"";width:1px;height:60px;background:var(--ash);animation:drip 2.4s ease-in-out infinite}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* collage */
+.collage{position:relative;padding:60px 0 140px}
+.collage .wrap{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;align-items:start}
+.ph{position:relative;overflow:hidden;background:var(--char)}
+.ph img{width:100%;height:100%;object-fit:cover;filter:grayscale(.35) contrast(1.08) brightness(.86)}
+.ph1{grid-column:1/8;aspect-ratio:4/3;clip-path:polygon(0 4%,100% 0,97% 100%,2% 96%)}
+.ph2{grid-column:9/13;aspect-ratio:3/4.4;margin-top:180px;border-radius:200px 200px 0 0}
+.ph2 img{object-position:40% 50%}
+.cap{position:absolute;left:16px;bottom:14px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--bone);mix-blend-mode:difference}
+.vert{grid-column:8/9;writing-mode:vertical-rl;transform:rotate(180deg);font-family:var(--serif);font-style:italic;font-size:30px;color:var(--ash);justify-self:center;margin-top:40px;white-space:nowrap}
+.manifesto{grid-column:2/10;margin-top:110px;font-family:var(--serif);font-weight:300;font-size:clamp(32px,4.2vw,60px);line-height:1.12}
+.manifesto em{color:var(--accent);font-style:italic}
+
+/* menu */
+.menu{padding:120px 0;border-top:1px solid var(--line);transition:background .8s}
+.mhead{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap;margin-bottom:56px}
+.mhead h2{font-family:var(--serif);font-weight:300;font-size:clamp(56px,8vw,120px);line-height:.9;margin:0}
+.mhead h2 i{color:var(--accent);transition:color .6s}
+.seasons{display:flex;gap:4px;flex-wrap:wrap}
+.seasons button{background:none;border:1px solid var(--line);border-radius:999px;padding:9px 18px;font-size:12.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--ash);transition:all .3s}
+.seasons button:hover{color:var(--bone);border-color:var(--ash)}
+.seasons button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--coal)}
+.courses{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.course{display:grid;grid-template-columns:110px 1fr 1fr 150px;gap:24px;align-items:baseline;padding:26px 0;border-bottom:1px solid var(--line);position:relative;cursor:default;transition:padding .4s}
+.course .n{font-family:var(--serif);font-style:italic;font-weight:300;font-size:44px;color:var(--ash);line-height:1;transition:color .3s}
+.course h3{font-family:var(--serif);font-weight:400;font-size:clamp(28px,3vw,40px);line-height:1.1;margin:0}
+.course p{margin:0;color:var(--ash);font-size:15.5px}
+.course .src{font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--ash);text-align:right}
+.course:hover,.course:focus-within{padding-left:16px}
+.course:hover .n{color:var(--accent)}
+.courses.swap .course{animation:fade .6s both}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.price{margin-top:28px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;color:var(--ash);font-size:15px}
+
+/* dinners */
+.dinners{padding:120px 0;background:var(--bone);color:var(--coal)}
+.dinners .small{color:#6f675e}
+.dinners h2{font-family:var(--serif);font-weight:300;font-size:clamp(52px,7vw,104px);line-height:.92;margin:10px 0 44px}
+.dinners h2 i{color:var(--ember)}
+.track{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(300px,1fr);gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:16px}
+.track::-webkit-scrollbar{height:4px}.track::-webkit-scrollbar-thumb{background:#c9bfb0}
+.dn{scroll-snap-align:start;border:1px solid #cfc5b6;padding:26px;display:flex;flex-direction:column;gap:12px;min-height:330px;background:#f4efe6;transition:transform .3s,background .3s}
+.dn:hover{transform:translateY(-6px);background:#fff}
+.dn .date{font-family:var(--serif);font-size:64px;line-height:.9;font-weight:300}
+.dn .date small{display:block;font-family:var(--mono);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#6f675e;margin-bottom:8px}
+.dn h3{font-family:var(--serif);font-size:30px;font-weight:400;margin:0;line-height:1.1}
+.dn p{margin:0;color:#5c544b;font-size:15px}
+.seats{margin-top:auto}
+.bar{height:3px;background:#d8cfc2;margin:8px 0}
+.bar i{display:block;height:100%;background:var(--ember)}
+.dn .go{display:inline-block;margin-top:6px;font-size:12.5px;letter-spacing:.18em;text-transform:uppercase;text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:2px}
+.dn.full{opacity:.55}
+
+/* about */
+.about{padding:140px 0;position:relative;overflow:hidden}
+.about .wrap{display:grid;grid-template-columns:5fr 7fr;gap:72px;align-items:center}
+.about .pp{aspect-ratio:3/4;position:relative;overflow:hidden;border-radius:2px}
+.about .pp img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.15) brightness(.8);transform:scale(1.1);transition:transform 1.4s}
+.about .pp:hover img{transform:scale(1.02)}
+.about .pp::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--coal),transparent 50%)}
+.about h2{font-family:var(--serif);font-weight:300;font-size:clamp(48px,6vw,88px);line-height:.95;margin:10px 0 30px}
+.about p{color:#cfc7bb;font-size:17px;max-width:38em}
+.about .sig{font-family:var(--serif);font-style:italic;font-size:44px;color:var(--accent);margin-top:20px}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:40px;border-top:1px solid var(--line);padding-top:26px}
+.facts b{display:block;font-family:var(--serif);font-weight:300;font-size:46px;line-height:1}
+.facts span{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--ash)}
+
+/* book */
+.book{padding:120px 0 140px;border-top:1px solid var(--line)}
+.book .wrap{display:grid;grid-template-columns:1fr 1fr;gap:80px}
+.book h2{font-family:var(--serif);font-weight:300;font-size:clamp(52px,7vw,104px);line-height:.92;margin:10px 0 24px}
+.book h2 i{color:var(--accent)}
+.book p{color:var(--ash);max-width:30em}
+form{display:grid;gap:26px}
+.f{display:grid;gap:8px}
+.f label,.f legend{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--ash)}
+.f input,.f select,.f textarea{background:transparent;border:0;border-bottom:1px solid var(--line);color:var(--bone);font:400 24px var(--serif);padding:8px 0;border-radius:0}
+.f select option{background:var(--coal)}
+.f input:focus,.f select:focus,.f textarea:focus{outline:none;border-bottom-color:var(--accent)}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+fieldset{border:0;padding:0;margin:0}
+.occ{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.occ label{cursor:pointer}
+.occ input{position:absolute;opacity:0}
+.occ span{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:14px;letter-spacing:.04em;text-transform:none;color:var(--bone);transition:all .2s}
+.occ input:checked+span{background:var(--bone);color:var(--coal);border-color:var(--bone)}
+.occ input:focus-visible+span{outline:2px solid var(--accent);outline-offset:3px}
+.range{display:flex;align-items:center;gap:18px}
+.range input{flex:1;accent-color:var(--accent);border:0;padding:0}
+.range output{font-family:var(--serif);font-size:44px;min-width:2ch;text-align:right;line-height:1}
+.send{justify-self:start;background:var(--accent);color:var(--coal);border:0;padding:18px 34px;font-size:13px;letter-spacing:.2em;text-transform:uppercase;font-weight:500;transition:transform .2s}
+.send:hover{transform:translateX(6px)}
+.thanks{display:none;font-family:var(--serif);font-size:28px;font-style:italic;color:var(--bone);border-left:2px solid var(--accent);padding-left:18px}
+
+/* footer marquee */
+footer{border-top:1px solid var(--line);overflow:hidden;padding:30px 0 0}
+.marq{display:flex;white-space:nowrap;font-family:var(--serif);font-weight:300;font-size:clamp(80px,14vw,200px);line-height:1;color:transparent;-webkit-text-stroke:1px rgba(237,230,218,.35)}
+.marq div{animation:slide 40s linear infinite;padding-right:.4em}
+.marq i{color:var(--accent);-webkit-text-stroke:0}
+@keyframes slide{to{transform:translateX(-100%)}}
+.fb{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:24px 40px 30px;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ash)}
+.fb a{text-decoration:none}
+
+.rv{opacity:0;transform:translateY(30px);transition:opacity 1.1s cubic-bezier(.2,.7,.2,1),transform 1.1s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.enso path{stroke-dashoffset:70}.intro h1 span,.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+
+@media (max-width:900px){
+  .wrap{padding:0 22px}
+  .nav .links a:not(:last-child){display:none}
+  .intro .tag{left:22px;right:22px;font-size:19px;bottom:30px}
+  .intro .scroll{display:none}
+  .collage .wrap{grid-template-columns:1fr 1fr}
+  .ph1{grid-column:1/-1}.ph2{grid-column:2/3;margin-top:-80px}.vert{display:none}
+  .manifesto{grid-column:1/-1;margin-top:60px}
+  .course{grid-template-columns:56px 1fr;gap:6px 16px}
+  .course p{grid-column:2}.course .src{grid-column:2;text-align:left}
+  .course .n{font-size:32px}
+  .about .wrap,.book .wrap{grid-template-columns:1fr;gap:44px}
+  .about .pp{max-width:420px}
+  .f2{grid-template-columns:1fr}
+  .menu,.dinners,.about,.book{padding:84px 0}
+  .fb{padding:20px 22px}
+}
+</style>
+</head>
+<body>
+<div class="demo">Sample website for a fictional chef, designed and built by <a href="/#work">Northwest Methods</a>. The booking form sends nothing.</div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="rough"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="9"/></filter></svg>
+
+<header class="nav"><div class="wrap">
+  <a class="mark" href="#top">R. Hollis</a>
+  <nav class="links" aria-label="Main"><a href="#menu">Menu</a><a href="#dinners">Dinners</a><a href="#about">About</a><a href="#book">Book</a></nav>
+</div></header>
+
+<main id="top">
+  <section class="intro" aria-label="Introduction">
+    <svg class="enso" viewBox="0 0 600 600" aria-hidden="true"><path d="M300 70c130 4 228 104 228 232 0 128-102 228-232 228S68 430 70 300C72 190 150 104 248 80"/></svg>
+    <h1><span>Ren</span><span><i>Hollis</i></span></h1>
+    <p class="tag">Cooking the coast, the forest and the fire. Private dinners and seasonal tables in the Pacific Northwest.</p>
+    <div class="scroll" aria-hidden="true">Scroll</div>
+  </section>
+
+  <section class="collage" aria-label="The kitchen">
+    <div class="wrap">
+      <figure class="ph ph1 rv" style="margin:0"><img src="/img/coast-waves.webp" width="619" height="1100" alt="Waves breaking below a forested headland where the kitchen forages" loading="lazy" style="object-position:50% 60%"><figcaption class="cap">Foraging · North coast</figcaption></figure>
+      <div class="vert rv" aria-hidden="true">salt · smoke · cedar</div>
+      <figure class="ph ph2 rv" style="margin:0"><img src="/img/canopy.webp" width="1200" height="800" alt="Old-growth canopy seen from the forest floor" loading="lazy"><figcaption class="cap">Spruce tips · April</figcaption></figure>
+      <p class="manifesto rv">No gas, no shortcuts. Everything is cooked over <em>live fire</em>, and most of it was growing, swimming or <em>smoldering</em> within fifty miles of the table that morning.</p>
+    </div>
+  </section>
+
+  <section class="menu" id="menu" aria-labelledby="menuTitle">
+    <div class="wrap">
+      <div class="mhead rv">
+        <div><span class="small">Tasting menu</span><h2 id="menuTitle">The <i id="seasonName">Winter</i><br>table</h2></div>
+        <div class="seasons" role="group" aria-label="Season" id="seasons">
+          <button aria-pressed="true" data-s="winter">Winter</button><button aria-pressed="false" data-s="spring">Spring</button><button aria-pressed="false" data-s="summer">Summer</button><button aria-pressed="false" data-s="autumn">Autumn</button>
+        </div>
+      </div>
+      <ol class="courses" id="courses" aria-live="polite"></ol>
+      <div class="price rv"><span id="priceLine"></span><span>Menus change with the catch and the weather.</span></div>
+    </div>
+  </section>
+
+  <section class="dinners" id="dinners" aria-labelledby="dTitle">
+    <div class="wrap">
+      <span class="small">Upcoming</span>
+      <h2 id="dTitle" class="rv">Long tables,<br><i>short nights.</i></h2>
+      <div class="track" id="track" tabindex="0" aria-label="Upcoming dinners, scroll sideways"></div>
+    </div>
+  </section>
+
+  <section class="about" id="about" aria-labelledby="aTitle">
+    <div class="wrap">
+      <div class="pp rv"><img src="/img/hood-lake.webp" width="900" height="1600" alt="A mountain lake at dawn, where the chef grew up" loading="lazy" style="object-position:50% 70%"></div>
+      <div class="rv">
+        <span class="small">The cook</span>
+        <h2 id="aTitle">Raised on a river,<br>trained by the fire.</h2>
+        <p>Ren grew up fishing the rivers below the mountain, cooked through kitchens in three countries, and came home to build one around a single wood-burning hearth.</p>
+        <p>The dinners are small on purpose: twelve to twenty guests, one long table, and a menu written that morning from what the boats, farms and forest gave.</p>
+        <div class="sig" aria-hidden="true">— Ren</div>
+        <div class="facts"><div><b>12</b><span>years over fire</span></div><div><b>50</b><span>mile sourcing radius</span></div><div><b>20</b><span>guests, at most</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="book" id="book" aria-labelledby="bTitle">
+    <div class="wrap">
+      <div class="rv">
+        <span class="small">Private dinners</span>
+        <h2 id="bTitle">Bring the fire <i>to you.</i></h2>
+        <p>Ren cooks private dinners for six to twenty guests at homes, farms and coastal properties across the region. Tell us a little about the evening and we'll reply within two days.</p>
+      </div>
+      <form id="bform" class="rv" novalidate>
+        <div class="f2">
+          <div class="f"><label for="nm">Name</label><input id="nm" name="name" autocomplete="name" required></div>
+          <div class="f"><label for="dt">Preferred date</label><input id="dt" name="date" type="date" required></div>
+        </div>
+        <div class="f"><label for="gs">Guests</label><div class="range"><input id="gs" name="guests" type="range" min="6" max="20" value="10"><output for="gs" id="gso">10</output></div></div>
+        <fieldset class="f"><legend>Occasion</legend>
+          <div class="occ"><label><input type="radio" name="occ" value="Celebration" checked><span>Celebration</span></label><label><input type="radio" name="occ" value="Dinner party"><span>Dinner party</span></label><label><input type="radio" name="occ" value="Company event"><span>Company event</span></label><label><input type="radio" name="occ" value="Wedding"><span>Wedding</span></label></div>
+        </fieldset>
+        <div class="f"><label for="nt">Anything we should know</label><textarea id="nt" name="notes" rows="2" placeholder="Allergies, the setting, what you love to eat"></textarea></div>
+        <button class="send" type="submit">Send inquiry →</button>
+        <p class="thanks" id="thanks" role="status"></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="marq" aria-hidden="true"><div>Ren <i>Hollis</i> · salt · smoke · cedar · </div><div>Ren <i>Hollis</i> · salt · smoke · cedar · </div></div>
+  <div class="fb"><span>Ren Hollis is a fictional chef · sample website</span><a href="/#work">Design &amp; build: Northwest Methods</a></div>
+</footer>
+
+<script>
+(() => {
+  const SEASONS={
+    winter:{color:'#E2572B',bg:'#14110F',price:'Seven courses · $165 per guest · wine pairing $85',c:[
+      ['Oyster, frozen','Kumamoto oyster, fermented kelp ice, finger lime','Willapa Bay'],
+      ['Ember bread','Rye sourdough baked in the coals, cultured butter, smoked salt','Hearth'],
+      ['Dungeness','Crab cooked in its shell over alder, brown butter, chicory','Newport'],
+      ['Roots in ash','Celeriac and parsnip buried in embers, black garlic, hazelnut','Willamette Valley'],
+      ['Black cod','Miso-cured, grilled over oak, burnt leek, dashi','Neah Bay'],
+      ['Elk','Dry-aged loin, juniper, smoked huckleberry jus','Blue Mountains'],
+      ['Snow','Douglas-fir granita, chestnut cream, candied pine','Forest']]},
+    spring:{color:'#8FB36A',bg:'#11140F',price:'Seven courses · $155 per guest · wine pairing $80',c:[
+      ['First green','Miner\'s lettuce, nettle, sheep\'s milk curd','Forest floor'],
+      ['Spot prawn','Raw and charred, spruce-tip oil, ramp','Puget Sound'],
+      ['Morels','Grilled on the plancha, egg yolk, fiddlehead','Cascades'],
+      ['Halibut','Cooked on cedar, asparagus, beurre blanc','Kodiak line'],
+      ['Lamb','Shoulder from the coals, fava, mint salsa verde','Coast Range'],
+      ['Rhubarb','Roasted in embers, buttermilk, wild ginger','Garden'],
+      ['Honey','Smoked honeycomb, cultured cream, lilac','Apiary']]},
+    summer:{color:'#E8B23A',bg:'#15120D',price:'Eight courses · $175 per guest · wine pairing $90',c:[
+      ['Tomato water','Clarified heirloom tomato, shiso, cucumber','Farm'],
+      ['Sea urchin','On grilled bread, brown butter, sea beans','San Juan Islands'],
+      ['Sockeye','Salted and smoked over alder, dill, crème fraîche','Copper River'],
+      ['Corn','Charred in the husk, chanterelle, smoked chile','Farm'],
+      ['Albacore','Seared over vine cuttings, stone fruit, chili crisp','Offshore'],
+      ['Duck','Hung in the smoke, cherry, beet','Valley'],
+      ['Berries','Marionberry, toasted hay ice cream, meringue','Hillside'],
+      ['Ember peach','Peach roasted in coals, almond','Orchard']]},
+    autumn:{color:'#C0763A',bg:'#15110E',price:'Seven courses · $165 per guest · wine pairing $85',c:[
+      ['Chanterelle tea','Clear mushroom broth, cedar, chive oil','Coast Range'],
+      ['Mussels','Opened over the fire, cider, fennel','Penn Cove'],
+      ['Squash','Delicata from the coals, brown butter, sage, pepitas','Farm'],
+      ['Steelhead','Cooked on a plank, smoked roe, sorrel','Rogue River'],
+      ['Pork','Heritage loin, apple, mustard greens','Valley'],
+      ['Matsutake','Grilled, ponzu, yuzu','High forest'],
+      ['Pear','Poached in spiced wine, walnut, blue cheese','Orchard']]}};
+  const courses=document.getElementById('courses'),root=document.documentElement;
+  function setSeason(s){
+    const d=SEASONS[s];root.style.setProperty('--accent',d.color);document.getElementById('menu').style.background=d.bg;
+    document.getElementById('seasonName').textContent=s[0].toUpperCase()+s.slice(1);
+    document.getElementById('priceLine').textContent=d.price;
+    courses.classList.remove('swap');void courses.offsetWidth;courses.classList.add('swap');
+    courses.replaceChildren(...d.c.map(([t,desc,src],i)=>{const li=document.createElement('li');li.className='course';li.style.animationDelay=(i*60)+'ms';
+      li.innerHTML='<span class="n"></span><h3></h3><p></p><span class="src"></span>';li.querySelector('.n').textContent=String(i+1).padStart(2,'0');li.querySelector('h3').textContent=t;li.querySelector('p').textContent=desc;li.querySelector('.src').textContent=src;return li}));
+  }
+  document.getElementById('seasons').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;[...b.parentNode.children].forEach(x=>x.setAttribute('aria-pressed',String(x===b)));setSeason(b.dataset.s)});
+  setSeason('winter');
+
+  const D=[['Jan','17','The Smokehouse Supper','A barn on a coastal farm · 7 courses',20,6],['Jan','31','Crab & Fire','On the dunes, under cover · 6 courses',16,16],['Feb','14','A Long Table for Two Hundred Candles','Valley winery · 8 courses',24,19],['Mar','7','Mushroom Night','Forest lodge · 7 courses',18,4],['Mar','28','First Green','Garden greenhouse · 7 courses',20,0]];
+  document.getElementById('track').replaceChildren(...D.map(([m,d,t,w,cap,sold])=>{const left=cap-sold,full=left<=0;const a=document.createElement('article');a.className='dn'+(full?' full':'');
+    a.innerHTML=`<div class="date"><small>${m} 2027</small>${d}</div><h3></h3><p></p><div class="seats"><span class="small" style="font-size:11.5px"></span><div class="bar"><i style="width:${Math.min(100,sold/cap*100)}%"></i></div><a class="go" href="#book"></a></div>`;
+    a.querySelector('h3').textContent=t;a.querySelector('p').textContent=w;a.querySelector('.small').textContent=full?'Sold out':`${left} of ${cap} seats left`;const g=a.querySelector('.go');g.textContent=full?'Join the waitlist':'Reserve a seat';return a}));
+
+  const gs=document.getElementById('gs'),gso=document.getElementById('gso');gs.addEventListener('input',()=>gso.textContent=gs.value);
+  const dt=document.getElementById('dt');const t=new Date(Date.now()+14*864e5);dt.min=t.toISOString().slice(0,10);
+  document.getElementById('bform').addEventListener('submit',e=>{e.preventDefault();const f=e.target,th=document.getElementById('thanks');th.style.display='block';
+    if(!f.name.value.trim()||!f.date.value){th.textContent='Add your name and a date, and we\'ll take it from there.';return}
+    th.textContent=`Thank you, ${f.name.value.trim()}. A ${f.occ.value.toLowerCase()} for ${f.guests.value} on ${new Date(f.date.value+'T12:00').toLocaleDateString('en-US',{month:'long',day:'numeric'})}. (Demo only: nothing was sent.)`});
+
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+  document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+})();
+</script>
+</body>
+</html>

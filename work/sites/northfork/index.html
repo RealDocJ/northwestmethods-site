@@ -1,0 +1,521 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Northfork University · Sample website by Northwest Methods</title>
+<meta name="description" content="A sample university website designed and built by Northwest Methods for a fictional public research university.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1D2A5C">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2 4 6v9c0 7 5 12 12 15 7-3 12-8 12-15V6z' fill='%231D2A5C'/%3E%3Cpath d='M9 21 14 12l3 5 2-3 4 7z' fill='%23F4A259'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..900&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --indigo:#1D2A5C;--indigo-d:#121B3E;--amber:#F4A259;--amber-d:#D9822B;--sky:#DCE6F5;--fog:#F3F5F9;--paper:#fff;--ink:#141A2B;--muted:#55607A;--line:#DADFEA;
+  --head:"Archivo",system-ui,sans-serif;--sans:"Source Sans 3",system-ui,sans-serif;--serif:"Source Serif 4",Georgia,serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+.skip{position:absolute;left:12px;top:-60px;background:var(--amber);color:var(--ink);padding:10px 16px;font-weight:700;z-index:100;border-radius:4px}
+.skip:focus{top:12px}
+.demo{background:#000;color:#cfd5e2;font-size:13px;text-align:center;padding:7px 12px}
+.demo a{color:#fff}
+.wrap{max-width:1240px;margin:0 auto;padding:0 28px}
+h1,h2,h3{font-family:var(--head);font-stretch:85%;line-height:1.02;margin:0;letter-spacing:-.01em}
+
+/* utility bar */
+.util{background:var(--indigo-d);color:#c9d1e6;font-size:14px}
+.util .wrap{display:flex;justify-content:space-between;align-items:center;height:40px}
+.util a{text-decoration:none;margin-right:22px}
+.util a:hover{color:#fff}
+.util .act a{margin:0 0 0 18px;font-weight:700;color:#fff}
+.util .act a.apply{background:var(--amber);color:var(--ink);padding:5px 14px;border-radius:3px}
+
+/* header */
+header.main{background:var(--indigo);color:#fff;position:sticky;top:0;z-index:40}
+header.main .wrap{display:flex;align-items:center;justify-content:space-between;height:78px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand b{display:block;font-family:var(--head);font-stretch:110%;font-weight:800;font-size:23px;letter-spacing:.01em;text-transform:uppercase;line-height:1}
+.brand small{display:block;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--amber);margin-top:3px}
+.mnav{display:flex;align-items:center;height:100%}
+.mnav>li{list-style:none;height:100%;position:static}
+.mnav{margin:0;padding:0}
+.mnav>li>button{background:none;border:0;color:#fff;height:100%;padding:0 18px;font-weight:700;font-size:17px;display:flex;align-items:center;gap:6px;border-bottom:4px solid transparent}
+.mnav>li>button::after{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-3px);opacity:.7}
+.mnav>li>button[aria-expanded="true"],.mnav>li>button:hover{border-bottom-color:var(--amber)}
+.mega{position:absolute;left:0;right:0;top:100%;background:#fff;color:var(--ink);box-shadow:0 24px 40px -20px rgba(18,27,62,.45);border-top:1px solid var(--line);display:none}
+.mega.open{display:block}
+.mega .wrap{display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr;gap:36px;padding:32px 28px 36px;height:auto}
+.mega h3{font-size:30px;color:var(--indigo);margin-bottom:10px}
+.mega p{color:var(--muted);font-size:16px;margin:0 0 14px}
+.mega h4{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--amber-d);margin:4px 0 10px}
+.mega ul{list-style:none;margin:0;padding:0}
+.mega li a{display:block;padding:6px 0;text-decoration:none;font-weight:600}
+.mega li a:hover{color:var(--indigo);text-decoration:underline;text-decoration-color:var(--amber);text-underline-offset:4px}
+.arrow{font-weight:700;color:var(--indigo);text-decoration:none;display:inline-flex;gap:8px;align-items:center}
+.arrow::after{content:"→";transition:transform .2s}
+.arrow:hover::after{transform:translateX(4px)}
+.hbtns{display:flex;gap:6px;align-items:center}
+.icon{width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.08);color:#fff;display:grid;place-items:center}
+.icon:hover{background:rgba(255,255,255,.18)}
+.burger{display:none}
+
+/* search overlay */
+.search{position:fixed;inset:0;background:rgba(18,27,62,.96);z-index:90;display:none;align-items:flex-start;justify-content:center;padding-top:18vh}
+.search.open{display:flex}
+.search form{width:min(760px,90vw)}
+.search label{color:var(--amber);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:13px}
+.search input{width:100%;font:600 34px var(--sans);background:transparent;border:0;border-bottom:3px solid #fff;color:#fff;padding:12px 0;margin-top:8px}
+.search input:focus{outline:none;border-color:var(--amber)}
+.search .sugg{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.search .sugg a{color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:6px 14px;text-decoration:none;font-size:15px}
+.search .close{position:absolute;top:24px;right:28px}
+
+/* hero */
+.hero{position:relative;min-height:min(78vh,720px);display:flex;align-items:flex-end;color:#fff;overflow:hidden;background:var(--indigo-d)}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 30%;animation:drift 24s ease-in-out infinite alternate}
+@keyframes drift{from{transform:scale(1.04)}to{transform:scale(1.12) translateY(-1%)}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(18,27,62,.88) 0%,rgba(18,27,62,.55) 45%,rgba(18,27,62,.05) 80%),linear-gradient(0deg,rgba(18,27,62,.6),transparent 40%)}
+.hero .wrap{position:relative;z-index:1;padding-bottom:120px;width:100%}
+.eyebrow{font-family:var(--sans);font-weight:700;font-size:14px;letter-spacing:.18em;text-transform:uppercase;color:var(--amber);margin:0 0 16px}
+.hero h1{font-size:clamp(48px,7vw,104px);font-weight:900;font-stretch:80%;max-width:11ch;text-transform:uppercase}
+.hero h1 span{color:var(--amber)}
+.hero p{font-family:var(--serif);font-size:21px;max-width:34em;margin:22px 0 30px;color:#e3e8f4}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:15px 26px;font-weight:700;text-decoration:none;border-radius:3px;border:2px solid transparent;font-size:17px}
+.btn.amber{background:var(--amber);color:var(--ink)}
+.btn.amber:hover{background:#ffb877}
+.btn.white{border-color:#fff;color:#fff}
+.btn.white:hover{background:#fff;color:var(--indigo)}
+.btn.indigo{background:var(--indigo);color:#fff}
+.btn.indigo:hover{background:var(--indigo-d)}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+
+/* paths */
+.paths{position:relative;z-index:2;margin-top:-72px}
+.paths .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:0;box-shadow:0 30px 60px -30px rgba(18,27,62,.5)}
+.path{background:#fff;padding:28px 30px;text-decoration:none;border-top:6px solid var(--amber);display:flex;flex-direction:column;gap:6px;transition:background .2s}
+.path+.path{border-left:1px solid var(--line)}
+.path:hover{background:var(--fog)}
+.path small{font-weight:700;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.path b{font-family:var(--head);font-stretch:85%;font-size:28px;color:var(--indigo);line-height:1.1}
+.path span{color:var(--muted);font-size:16px}
+
+section{padding:88px 0}
+.sh{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:34px}
+.sh h2{font-size:clamp(40px,5vw,64px);font-weight:800;color:var(--indigo);text-transform:uppercase}
+
+/* stats */
+.stats{background:var(--indigo);color:#fff;padding:64px 0}
+.stats .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
+.stat b{display:block;font-family:var(--head);font-weight:900;font-stretch:75%;font-size:clamp(52px,6vw,84px);line-height:1;color:var(--amber)}
+.stat span{display:block;margin-top:8px;color:#c9d1e6;font-size:17px;max-width:16em}
+
+/* program finder */
+.finder{background:var(--fog)}
+.fbox{background:#fff;border:1px solid var(--line);padding:26px;border-radius:4px}
+.frow{display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center}
+.finput{position:relative}
+.finput input{width:100%;font:600 20px var(--sans);padding:16px 18px 16px 52px;border:2px solid var(--line);border-radius:3px}
+.finput input:focus{outline:none;border-color:var(--indigo)}
+.finput svg{position:absolute;left:18px;top:50%;transform:translateY(-50%)}
+.levels{display:flex;border:2px solid var(--indigo);border-radius:3px;overflow:hidden}
+.levels button{border:0;background:#fff;color:var(--indigo);font-weight:700;padding:13px 16px;font-size:15px}
+.levels button+button{border-left:1px solid var(--indigo)}
+.levels button[aria-pressed="true"]{background:var(--indigo);color:#fff}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 15px;font-weight:600;font-size:15px;color:var(--muted)}
+.chip[aria-pressed="true"]{background:var(--amber);border-color:var(--amber);color:var(--ink)}
+.fcount{margin:22px 0 14px;font-weight:700;color:var(--muted)}
+.progs{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.prog{background:#fff;border:1px solid var(--line);border-left:5px solid var(--indigo);padding:16px 18px;text-decoration:none;display:flex;flex-direction:column;gap:6px;transition:transform .15s,box-shadow .15s}
+.prog:hover{transform:translateY(-2px);box-shadow:0 14px 24px -18px rgba(18,27,62,.6)}
+.prog b{font-size:19px;color:var(--indigo);line-height:1.25}
+.prog .meta{font-size:14px;color:var(--muted)}
+.deg{display:flex;gap:6px;flex-wrap:wrap}
+.deg span{font-size:12px;font-weight:700;background:var(--sky);color:var(--indigo);padding:2px 8px;border-radius:2px}
+.more{margin-top:18px;text-align:center}
+.none{padding:30px;text-align:center;color:var(--muted);background:#fff;border:1px dashed var(--line)}
+
+/* feature */
+.feature .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:0;align-items:stretch}
+.feature .pic{position:relative;min-height:480px}
+.feature .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.feature .txt{background:var(--indigo);color:#fff;padding:52px 48px;display:flex;flex-direction:column;justify-content:center}
+.feature h2{font-size:clamp(34px,3.6vw,50px);font-weight:800;margin-bottom:18px}
+.feature p{font-family:var(--serif);color:#d6dcec;font-size:19px;margin:0 0 24px}
+.feature .arrow{color:var(--amber)}
+
+/* news */
+.news{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:28px}
+.card{text-decoration:none;display:flex;flex-direction:column;gap:12px}
+.card .im{aspect-ratio:4/3;overflow:hidden;background:var(--sky)}
+.card.big .im{aspect-ratio:16/11}
+.card img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.card:hover img{transform:scale(1.05)}
+.card .cat{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--amber-d)}
+.card h3{font-family:var(--serif);font-weight:600;font-stretch:100%;font-size:24px;line-height:1.25;color:var(--ink)}
+.card.big h3{font-size:30px}
+.card:hover h3{text-decoration:underline;text-decoration-color:var(--amber);text-underline-offset:5px}
+.card time{font-size:15px;color:var(--muted)}
+.art{width:100%;height:100%}
+
+/* events */
+.events{background:var(--fog)}
+.etabs{display:flex;gap:4px;flex-wrap:wrap}
+.etabs button{border:0;background:none;font-weight:700;color:var(--muted);padding:8px 14px;border-bottom:3px solid transparent}
+.etabs button[aria-selected="true"]{color:var(--indigo);border-bottom-color:var(--amber)}
+.elist{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.ev{display:grid;grid-template-columns:84px 1fr;gap:18px;background:#fff;padding:16px;align-items:center;border:1px solid var(--line)}
+.ev .d{background:var(--indigo);color:#fff;text-align:center;padding:10px 0;line-height:1}
+.ev .d small{display:block;font-size:13px;font-weight:700;letter-spacing:.12em;color:var(--amber)}
+.ev .d b{font-family:var(--head);font-weight:900;font-stretch:80%;font-size:38px}
+.ev h3{font-family:var(--sans);font-stretch:100%;font-size:19px;font-weight:700;line-height:1.3;color:var(--ink)}
+.ev p{margin:4px 0 0;font-size:15px;color:var(--muted)}
+
+/* life */
+.life{position:relative;color:#fff;padding:0}
+.life .bg{position:relative;min-height:520px;display:flex;align-items:center;overflow:hidden}
+.life img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.life .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(270deg,rgba(18,27,62,.9) 0%,rgba(18,27,62,.6) 45%,transparent 75%)}
+.life .wrap{position:relative;z-index:1;display:flex;justify-content:flex-end;width:100%}
+.life .box{max-width:480px}
+.life h2{font-size:clamp(40px,5vw,64px);font-weight:900;text-transform:uppercase;margin-bottom:16px}
+.life p{font-family:var(--serif);font-size:19px;color:#e3e8f4;margin:0 0 24px}
+
+/* cta */
+.cta{background:var(--amber);padding:64px 0}
+.cta .wrap{display:flex;justify-content:space-between;align-items:center;gap:28px;flex-wrap:wrap}
+.cta h2{font-size:clamp(38px,5vw,64px);font-weight:900;text-transform:uppercase;color:var(--indigo-d)}
+
+footer{background:var(--indigo-d);color:#b9c2da;padding:60px 0 28px;font-size:16px}
+.fgrid{display:grid;grid-template-columns:1.4fr repeat(4,1fr);gap:30px}
+footer h4{color:#fff;font-size:14px;letter-spacing:.14em;text-transform:uppercase;margin:0 0 12px}
+footer ul{list-style:none;padding:0;margin:0}
+footer li{margin-bottom:7px}
+footer a{text-decoration:none}
+footer a:hover{color:#fff;text-decoration:underline}
+.social{display:flex;gap:10px;margin-top:16px}
+.social a{width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.25);display:grid;place-items:center}
+.legal{border-top:1px solid rgba(255,255,255,.12);margin-top:40px;padding-top:20px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:14px}
+
+/* drawer */
+.drawer{position:fixed;inset:0;z-index:80;display:none}
+.drawer.open{display:block}
+.drawer .scrim{position:absolute;inset:0;background:rgba(18,27,62,.6)}
+.drawer .panel{position:absolute;top:0;right:0;bottom:0;width:min(420px,92vw);background:#fff;overflow:auto;padding:20px 22px 40px}
+.drawer details{border-bottom:1px solid var(--line)}
+.drawer summary{list-style:none;font-family:var(--head);font-stretch:90%;font-size:24px;font-weight:800;color:var(--indigo);padding:14px 0;display:flex;justify-content:space-between;cursor:pointer}
+.drawer summary::after{content:"+";color:var(--amber-d)}
+.drawer details[open] summary::after{content:"–"}
+.drawer details ul{list-style:none;padding:0 0 12px;margin:0}
+.drawer details a{display:block;padding:7px 0;text-decoration:none;font-weight:600}
+.drawer .dbtns{display:grid;gap:10px;margin-top:22px}
+
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.hero img{animation:none}.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+@media (max-width:1000px){
+  .mnav,.util .links{display:none}
+  .burger{display:grid}
+  .paths .wrap,.stats .wrap{grid-template-columns:1fr 1fr}
+  .path+.path{border-left:0}
+  .progs{grid-template-columns:1fr 1fr}
+  .feature .wrap,.news{grid-template-columns:1fr}
+  .feature .pic{min-height:300px}
+  .elist{grid-template-columns:1fr}
+  .fgrid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:640px){
+  body{font-size:17px}
+  .wrap{padding:0 20px}
+  header.main .wrap{height:66px}
+  .brand b{font-size:18px}.brand small{font-size:10px}
+  .util .act a:not(.apply){display:none}
+  .paths{margin-top:0}
+  .paths .wrap{grid-template-columns:1fr;padding:0;box-shadow:none}
+  .stats .wrap{grid-template-columns:1fr 1fr;gap:22px}
+  .progs{grid-template-columns:1fr}
+  .frow{grid-template-columns:1fr}
+  .levels{overflow-x:auto}
+  .levels button{flex:1;padding:12px 10px;white-space:nowrap}
+  .feature .txt{padding:36px 24px}
+  section{padding:60px 0}
+  .hero .wrap{padding-bottom:60px}
+  .hero p{font-size:18px}
+  .fgrid{grid-template-columns:1fr}
+  .search input{font-size:24px}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#content">Skip to main content</a>
+<div class="demo">Sample website for a fictional university, designed and built by <a href="/#work">Northwest Methods</a>. Programs, people, news and numbers are invented.</div>
+
+<div class="util"><div class="wrap">
+  <nav class="links" aria-label="Audiences"><a href="#">Students</a><a href="#">Faculty &amp; staff</a><a href="#">Alumni</a><a href="#">Parents &amp; families</a></nav>
+  <div class="act"><a href="#">Give</a><a href="#">Visit</a><a class="apply" href="#apply">Apply</a></div>
+</div></div>
+
+<header class="main"><div class="wrap">
+  <a class="brand" href="#top" aria-label="Northfork University home">
+    <svg width="40" height="46" viewBox="0 0 32 36" aria-hidden="true"><path d="M16 1 2 5.5V16c0 8.3 5.8 14.4 14 18 8.2-3.6 14-9.7 14-18V5.5z" fill="#fff"/><path d="M16 4 5 7.5V16c0 6.6 4.5 11.6 11 14.6 6.5-3 11-8 11-14.6V7.5z" fill="#1D2A5C"/><path d="M8 23 14 12.5l3.6 5.6 2.4-3.4L25 23z" fill="#F4A259"/><circle cx="21.5" cy="10.5" r="2" fill="#F4A259"/></svg>
+    <span><b>Northfork</b><small>University</small></span>
+  </a>
+  <ul class="mnav" id="mnav">
+    <li><button aria-expanded="false" aria-controls="m-acad">Academics</button>
+      <div class="mega" id="m-acad"><div class="wrap">
+        <div><h3>Academics</h3><p>More than 300 degrees, minors and certificates across eight colleges, taught by people doing the research.</p><a class="arrow" href="#programs">Find a program</a></div>
+        <div><h4>Study</h4><ul><li><a href="#programs">Undergraduate majors</a></li><li><a href="#programs">Graduate programs</a></li><li><a href="#programs">Online and hybrid</a></li><li><a href="#">Study abroad</a></li></ul></div>
+        <div><h4>Colleges</h4><ul><li><a href="#">Arts &amp; Sciences</a></li><li><a href="#">Business</a></li><li><a href="#">Design</a></li><li><a href="#">Education</a></li><li><a href="#">Engineering &amp; Computing</a></li></ul></div>
+        <div><h4>Resources</h4><ul><li><a href="#">Academic calendar</a></li><li><a href="#">Libraries</a></li><li><a href="#">Advising</a></li><li><a href="#">Course catalog</a></li></ul></div>
+      </div></div></li>
+    <li><button aria-expanded="false" aria-controls="m-adm">Admissions</button>
+      <div class="mega" id="m-adm"><div class="wrap">
+        <div><h3>Admissions</h3><p>First-year, transfer, international or graduate: here's how to apply, what it costs and how we help pay for it.</p><a class="arrow" href="#apply">Start your application</a></div>
+        <div><h4>Apply</h4><ul><li><a href="#">First-year students</a></li><li><a href="#">Transfer students</a></li><li><a href="#">International students</a></li><li><a href="#">Graduate school</a></li></ul></div>
+        <div><h4>Afford</h4><ul><li><a href="#">Tuition and costs</a></li><li><a href="#">Scholarships</a></li><li><a href="#">Financial aid</a></li><li><a href="#">Net price calculator</a></li></ul></div>
+        <div><h4>Visit</h4><ul><li><a href="#">Campus tours</a></li><li><a href="#">Virtual tour</a></li><li><a href="#">Admitted student days</a></li></ul></div>
+      </div></div></li>
+    <li><button aria-expanded="false" aria-controls="m-res">Research</button>
+      <div class="mega" id="m-res"><div class="wrap">
+        <div><h3>Research</h3><p>From mountain watersheds to machine learning, our researchers work on problems that matter to the region and the world.</p><a class="arrow" href="#feature">Read research stories</a></div>
+        <div><h4>Explore</h4><ul><li><a href="#">Research centers</a></li><li><a href="#">Undergraduate research</a></li><li><a href="#">Core facilities</a></li></ul></div>
+        <div><h4>Partner</h4><ul><li><a href="#">Industry partnerships</a></li><li><a href="#">Innovation and licensing</a></li><li><a href="#">Community projects</a></li></ul></div>
+        <div><h4>Support</h4><ul><li><a href="#">Sponsored research office</a></li><li><a href="#">Research compliance</a></li></ul></div>
+      </div></div></li>
+    <li><button aria-expanded="false" aria-controls="m-life">Campus life</button>
+      <div class="mega" id="m-life"><div class="wrap">
+        <div><h3>Campus life</h3><p>Four hundred clubs, a mountain on the horizon and a river through the middle of campus.</p><a class="arrow" href="#life">See campus life</a></div>
+        <div><h4>Live</h4><ul><li><a href="#">Housing</a></li><li><a href="#">Dining</a></li><li><a href="#">Health and wellbeing</a></li></ul></div>
+        <div><h4>Get involved</h4><ul><li><a href="#">Clubs and organizations</a></li><li><a href="#">Recreation and outdoors</a></li><li><a href="#">Arts and performance</a></li></ul></div>
+        <div><h4>Calendar</h4><ul><li><a href="#events">Events</a></li><li><a href="#">Athletics</a></li></ul></div>
+      </div></div></li>
+    <li><button aria-expanded="false" aria-controls="m-about">About</button>
+      <div class="mega" id="m-about"><div class="wrap">
+        <div><h3>About Northfork</h3><p>A public research university founded in 1891, with 24,000 students and a campus between the mountains and the coast.</p><a class="arrow" href="#">Our story</a></div>
+        <div><h4>University</h4><ul><li><a href="#">Leadership</a></li><li><a href="#">Facts and figures</a></li><li><a href="#">Mission</a></li></ul></div>
+        <div><h4>Connect</h4><ul><li><a href="#news">News</a></li><li><a href="#">Maps and directions</a></li><li><a href="#">Contact</a></li></ul></div>
+        <div><h4>Work here</h4><ul><li><a href="#">Jobs</a></li><li><a href="#">Benefits</a></li></ul></div>
+      </div></div></li>
+  </ul>
+  <div class="hbtns">
+    <button class="icon" id="openSearch" aria-label="Search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+    <button class="icon burger" id="openMenu" aria-label="Open menu" aria-controls="drawer" aria-expanded="false"><svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+  </div>
+</div></header>
+
+<div class="search" id="search" role="dialog" aria-modal="true" aria-label="Search the site">
+  <button class="icon close" id="closeSearch" aria-label="Close search"><svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+  <form id="sform"><label for="sq">Search Northfork</label><input id="sq" type="search" placeholder="Programs, people, places…" autocomplete="off">
+    <div class="sugg"><a href="#programs">Computer science</a><a href="#programs">Nursing</a><a href="#">Tuition</a><a href="#events">Events</a><a href="#">Campus map</a></div></form>
+</div>
+
+<div class="drawer" id="drawer" aria-hidden="true">
+  <div class="scrim" data-close></div>
+  <nav class="panel" aria-label="Mobile menu">
+    <div style="display:flex;justify-content:flex-end"><button class="icon" style="background:var(--fog);color:var(--indigo)" data-close aria-label="Close menu"><svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>
+    <details><summary>Academics</summary><ul><li><a href="#programs" data-close>Find a program</a></li><li><a href="#">Colleges</a></li><li><a href="#">Libraries</a></li></ul></details>
+    <details><summary>Admissions</summary><ul><li><a href="#apply" data-close>Apply</a></li><li><a href="#">Tuition and aid</a></li><li><a href="#">Visit campus</a></li></ul></details>
+    <details><summary>Research</summary><ul><li><a href="#feature" data-close>Research stories</a></li><li><a href="#">Centers</a></li></ul></details>
+    <details><summary>Campus life</summary><ul><li><a href="#life" data-close>Life at Northfork</a></li><li><a href="#events" data-close>Events</a></li></ul></details>
+    <details><summary>About</summary><ul><li><a href="#news" data-close>News</a></li><li><a href="#">Facts and figures</a></li></ul></details>
+    <div class="dbtns"><a class="btn amber" href="#apply" data-close>Apply</a><a class="btn indigo" href="#">Visit</a><a class="btn indigo" href="#">Give</a></div>
+  </nav>
+</div>
+
+<main id="content">
+  <section class="hero" id="top" style="padding:0">
+    <img src="/img/hood-lake.webp" width="900" height="1600" alt="Snow-capped mountain above a forest and lake near campus" fetchpriority="high">
+    <div class="wrap">
+      <p class="eyebrow">A public research university</p>
+      <h1>Ask the <span>bigger</span> question.</h1>
+      <p>Northfork students and faculty take on the problems that don't have answers yet, from the forests outside our door to the far side of the Pacific.</p>
+      <div class="btns"><a class="btn amber" href="#apply">Apply now</a><a class="btn white" href="#programs">Explore programs</a></div>
+    </div>
+  </section>
+
+  <div class="paths"><div class="wrap">
+    <a class="path" href="#apply"><small>Undergraduate</small><b>Start your degree</b><span>Applications for fall 2027 close January 15.</span></a>
+    <a class="path" href="#programs"><small>Graduate</small><b>Go further</b><span>112 master's and doctoral programs.</span></a>
+    <a class="path" href="#"><small>Visit</small><b>See campus for yourself</b><span>Daily tours, Monday to Saturday.</span></a>
+  </div></div>
+
+  <section id="programs" class="finder">
+    <div class="wrap">
+      <div class="sh reveal"><div><p class="eyebrow">Academics</p><h2>Find your program</h2></div></div>
+      <div class="fbox reveal">
+        <div class="frow">
+          <div class="finput"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#55607A" stroke-width="2.4" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input id="pq" type="search" placeholder="Search programs, like “data” or “marine”" aria-label="Search programs"></div>
+          <div class="levels" role="group" aria-label="Degree level" id="levels">
+            <button aria-pressed="true" data-l="">All</button><button aria-pressed="false" data-l="BA/BS">Bachelor's</button><button aria-pressed="false" data-l="MS/MA">Master's</button><button aria-pressed="false" data-l="PhD">Doctoral</button>
+          </div>
+        </div>
+        <div class="chips" id="chips" role="group" aria-label="Area of study"></div>
+      </div>
+      <p class="fcount" id="pcount" aria-live="polite"></p>
+      <div class="progs" id="progs"></div>
+      <div class="more"><button class="btn indigo" id="pmore">Show more programs</button></div>
+    </div>
+  </section>
+
+  <div class="stats" aria-label="Northfork by the numbers"><div class="wrap">
+    <div class="stat reveal"><b data-count="24000">0</b><span>students from 50 states and 96 countries</span></div>
+    <div class="stat reveal"><b data-count="300" data-suffix="+">0</b><span>degrees, minors and certificates</span></div>
+    <div class="stat reveal"><b data-count="214" data-prefix="$" data-suffix="M">0</b><span>in research funding last year</span></div>
+    <div class="stat reveal"><b data-count="18" data-suffix=":1">0</b><span>students for every faculty member</span></div>
+  </div></div>
+
+  <section id="feature" class="feature" style="padding:0">
+    <div class="wrap" style="max-width:none;padding:0">
+      <div class="pic"><img src="/img/canopy.webp" width="1200" height="800" alt="Looking up through the canopy of an old-growth forest" loading="lazy"></div>
+      <div class="txt reveal">
+        <p class="eyebrow">Research spotlight</p>
+        <h2>Forty years of forest, one tree at a time</h2>
+        <p>Since 1986, Northfork ecologists have measured the same 9,000 trees in the Cascade foothills. Now students are using that record to predict which forests will thrive as summers get hotter.</p>
+        <a class="arrow" href="#">Read the story</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="news">
+    <div class="wrap">
+      <div class="sh reveal"><div><p class="eyebrow">Newsroom</p><h2>Latest news</h2></div><a class="arrow" href="#">All news</a></div>
+      <div class="news">
+        <a class="card big reveal" href="#"><div class="im"><img src="/img/coast-arch.webp" width="1700" height="1133" alt="Sea stacks and rock arches on the coast" loading="lazy"></div><span class="cat">Marine science</span><h3>Students track how sea stars are recovering along 300 miles of coast</h3><time>December 8, 2026</time></a>
+        <a class="card reveal" href="#"><div class="im"><svg class="art" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="300" fill="#1D2A5C"/><g fill="none" stroke="#F4A259" stroke-width="2" opacity=".9"><circle cx="120" cy="150" r="40"/><circle cx="280" cy="90" r="22"/><circle cx="300" cy="210" r="30"/><circle cx="200" cy="230" r="16"/><path d="M120 150 280 90M120 150 300 210M120 150 200 230M280 90 300 210"/></g><g fill="#DCE6F5"><circle cx="120" cy="150" r="8"/><circle cx="280" cy="90" r="6"/><circle cx="300" cy="210" r="6"/><circle cx="200" cy="230" r="5"/></g></svg></div><span class="cat">Computing</span><h3>New AI lab will train language models on 40 Pacific languages</h3><time>December 4, 2026</time></a>
+        <a class="card reveal" href="#"><div class="im"><img src="/img/coast-waves.webp" width="619" height="1100" alt="Waves rolling toward a forested headland" loading="lazy"></div><span class="cat">Campus</span><h3>River restoration opens a half-mile trail through the middle of campus</h3><time>November 29, 2026</time></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="events" class="events">
+    <div class="wrap">
+      <div class="sh reveal"><div><p class="eyebrow">What's happening</p><h2>Events</h2></div>
+        <div class="etabs" role="tablist" aria-label="Event type" id="etabs"><button role="tab" aria-selected="true" data-t="">All</button><button role="tab" aria-selected="false" data-t="Lecture">Lectures</button><button role="tab" aria-selected="false" data-t="Arts">Arts</button><button role="tab" aria-selected="false" data-t="Athletics">Athletics</button></div></div>
+      <div class="elist" id="elist" role="tabpanel"></div>
+    </div>
+  </section>
+
+  <section id="life" class="life">
+    <div class="bg">
+      <img src="/img/coast-arch.webp" width="1700" height="1133" alt="Students' weekend view: a forested coastline with sea arches" loading="lazy" style="object-position:30% 50%">
+      <div class="wrap"><div class="box reveal">
+        <p class="eyebrow">Campus life</p>
+        <h2>The coast is an hour west.</h2>
+        <p>The mountains are an hour east, and there are 400 student clubs in between. Life at Northfork happens in the lab, on the trail and everywhere along the way.</p>
+        <a class="btn amber" href="#">Explore campus life</a>
+      </div></div>
+    </div>
+  </section>
+
+  <section id="apply" class="cta">
+    <div class="wrap">
+      <h2>Your question starts here.</h2>
+      <div class="btns"><a class="btn indigo" href="#">Apply</a><a class="btn indigo" href="#">Request information</a><a class="btn indigo" href="#">Schedule a visit</a></div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">
+  <div class="fgrid">
+    <div>
+      <a class="brand" href="#top" style="color:#fff"><svg width="34" height="40" viewBox="0 0 32 36" aria-hidden="true"><path d="M16 1 2 5.5V16c0 8.3 5.8 14.4 14 18 8.2-3.6 14-9.7 14-18V5.5z" fill="#fff"/><path d="M16 4 5 7.5V16c0 6.6 4.5 11.6 11 14.6 6.5-3 11-8 11-14.6V7.5z" fill="#1D2A5C"/><path d="M8 23 14 12.5l3.6 5.6 2.4-3.4L25 23z" fill="#F4A259"/></svg><span><b>Northfork</b><small>University</small></span></a>
+      <p style="margin:16px 0 0">1 University Way, Northfork (fictional address)<br>(000) 000-0000</p>
+      <div class="social" aria-label="Social media"><a href="#" aria-label="Instagram"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg></a><a href="#" aria-label="YouTube"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M9 7v10l8-5z"/></svg></a><a href="#" aria-label="LinkedIn"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><rect x="4" y="9" width="3.5" height="11"/><circle cx="5.75" cy="5.5" r="2"/><path d="M10 9h3.4v1.6c.6-1 1.8-1.9 3.6-1.9 3 0 4 1.9 4 5V20h-3.5v-5.4c0-1.4-.4-2.6-1.9-2.6s-2.1 1.1-2.1 2.6V20H10z"/></svg></a></div>
+    </div>
+    <div><h4>Study</h4><ul><li><a href="#programs">Programs</a></li><li><a href="#apply">Admissions</a></li><li><a href="#">Tuition</a></li><li><a href="#">Libraries</a></li></ul></div>
+    <div><h4>Discover</h4><ul><li><a href="#feature">Research</a></li><li><a href="#news">News</a></li><li><a href="#events">Events</a></li><li><a href="#">Athletics</a></li></ul></div>
+    <div><h4>Resources</h4><ul><li><a href="#">Campus map</a></li><li><a href="#">Directory</a></li><li><a href="#">Accessibility</a></li><li><a href="#">Safety</a></li></ul></div>
+    <div><h4>Connect</h4><ul><li><a href="#">Alumni</a></li><li><a href="#">Give</a></li><li><a href="#">Jobs</a></li><li><a href="#">Contact</a></li></ul></div>
+  </div>
+  <div class="legal"><span>Northfork University is a fictional institution. Sample website by <a href="/#work" style="text-decoration:underline">Northwest Methods</a>.</span><span>Privacy · Accessibility · Non-discrimination</span></div>
+</div></footer>
+
+<script>
+(() => {
+  // mega menus
+  const btns=[...document.querySelectorAll('.mnav>li>button')];
+  const closeAll=except=>btns.forEach(b=>{if(b!==except){b.setAttribute('aria-expanded','false');document.getElementById(b.getAttribute('aria-controls')).classList.remove('open')}});
+  btns.forEach(b=>{const m=document.getElementById(b.getAttribute('aria-controls'));
+    b.addEventListener('click',()=>{const open=b.getAttribute('aria-expanded')==='true';closeAll(b);b.setAttribute('aria-expanded',String(!open));m.classList.toggle('open',!open)});
+    m.addEventListener('click',e=>{if(e.target.closest('a'))closeAll()});});
+  document.addEventListener('click',e=>{if(!e.target.closest('.mnav'))closeAll()});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeAll();closeSearch();closeDrawer()}});
+
+  // search
+  const search=document.getElementById('search'),sq=document.getElementById('sq');
+  const openSearch=()=>{search.classList.add('open');setTimeout(()=>sq.focus(),30)};
+  function closeSearch(){search.classList.remove('open')}
+  document.getElementById('openSearch').onclick=openSearch;
+  document.getElementById('closeSearch').onclick=closeSearch;
+  search.addEventListener('click',e=>{if(e.target===search||e.target.closest('.sugg a'))closeSearch()});
+  document.getElementById('sform').addEventListener('submit',e=>{e.preventDefault();closeSearch();const pq=document.getElementById('pq');pq.value=sq.value;pq.dispatchEvent(new Event('input'));location.hash='programs'});
+
+  // drawer
+  const drawer=document.getElementById('drawer'),ob=document.getElementById('openMenu');
+  ob.onclick=()=>{drawer.classList.add('open');drawer.setAttribute('aria-hidden','false');ob.setAttribute('aria-expanded','true');drawer.querySelector('summary').focus()};
+  function closeDrawer(){drawer.classList.remove('open');drawer.setAttribute('aria-hidden','true');ob.setAttribute('aria-expanded','false')}
+  drawer.addEventListener('click',e=>{if(e.target.closest('[data-close]'))closeDrawer()});
+
+  // program finder
+  const P=[
+   ['Accounting','Business',['BA/BS','MS/MA']],['Anthropology','Social sciences',['BA/BS','MS/MA','PhD']],['Architecture','Design',['BA/BS','MS/MA']],
+   ['Art and studio practice','Arts',['BA/BS','MS/MA']],['Biochemistry','Sciences',['BA/BS','PhD']],['Biology','Sciences',['BA/BS','MS/MA','PhD']],
+   ['Business administration','Business',['BA/BS','MS/MA']],['Chemistry','Sciences',['BA/BS','MS/MA','PhD']],['Cinema studies','Arts',['BA/BS']],
+   ['Civil engineering','Engineering',['BA/BS','MS/MA','PhD']],['Computer science','Engineering',['BA/BS','MS/MA','PhD']],['Creative writing','Arts',['MS/MA']],
+   ['Data science','Engineering',['BA/BS','MS/MA']],['Earth sciences','Sciences',['BA/BS','MS/MA','PhD']],['Economics','Social sciences',['BA/BS','MS/MA','PhD']],
+   ['Education studies','Education',['BA/BS','MS/MA','PhD']],['Environmental studies','Sciences',['BA/BS','MS/MA']],['Finance','Business',['BA/BS','MS/MA']],
+   ['Global health','Health',['BA/BS','MS/MA']],['History','Humanities',['BA/BS','MS/MA','PhD']],['Human physiology','Health',['BA/BS','MS/MA','PhD']],
+   ['Journalism','Humanities',['BA/BS','MS/MA']],['Korean studies','Humanities',['BA/BS']],['Landscape architecture','Design',['BA/BS','MS/MA']],
+   ['Linguistics','Humanities',['BA/BS','MS/MA','PhD']],['Marine biology','Sciences',['BA/BS','MS/MA','PhD']],['Mathematics','Sciences',['BA/BS','MS/MA','PhD']],
+   ['Music performance','Arts',['BA/BS','MS/MA']],['Nursing','Health',['BA/BS','MS/MA']],['Philosophy','Humanities',['BA/BS','PhD']],
+   ['Physics','Sciences',['BA/BS','MS/MA','PhD']],['Product design','Design',['BA/BS']],['Psychology','Social sciences',['BA/BS','PhD']],
+   ['Public health','Health',['BA/BS','MS/MA']],['Software engineering','Engineering',['MS/MA']],['Special education','Education',['MS/MA']],
+   ['Sustainable business','Business',['MS/MA']],['Teacher licensure','Education',['MS/MA']]];
+  const AREAS=['All areas',...[...new Set(P.map(p=>p[1]))].sort()];
+  const LABEL={'BA/BS':"Bachelor's",'MS/MA':"Master's",'PhD':'Doctoral'};
+  let area='All areas',level='',shown=9;
+  const chips=document.getElementById('chips'),progs=document.getElementById('progs'),pq=document.getElementById('pq'),pcount=document.getElementById('pcount'),pmore=document.getElementById('pmore');
+  AREAS.forEach(a=>{const b=document.createElement('button');b.className='chip';b.textContent=a;b.setAttribute('aria-pressed',String(a===area));b.onclick=()=>{area=a;shown=9;[...chips.children].forEach(c=>c.setAttribute('aria-pressed',String(c===b)));render()};chips.append(b)});
+  document.getElementById('levels').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;level=b.dataset.l;shown=9;[...b.parentNode.children].forEach(c=>c.setAttribute('aria-pressed',String(c===b)));render()});
+  pq.addEventListener('input',()=>{shown=9;render()});
+  pmore.onclick=()=>{shown+=9;render()};
+  function render(){
+    const q=pq.value.trim().toLowerCase();
+    const list=P.filter(p=>(area==='All areas'||p[1]===area)&&(!level||p[2].includes(level))&&(!q||(p[0]+' '+p[1]).toLowerCase().includes(q)));
+    pcount.textContent=`${list.length} program${list.length===1?'':'s'}`;
+    if(!list.length){progs.innerHTML='<div class="none" style="grid-column:1/-1">No programs match. Try a broader search or another area.</div>';pmore.hidden=true;return}
+    progs.replaceChildren(...list.slice(0,shown).map(([n,a,d])=>{const el=document.createElement('a');el.className='prog';el.href='#';el.innerHTML='<b></b><span class="meta"></span><span class="deg"></span>';el.querySelector('b').textContent=n;el.querySelector('.meta').textContent=a;d.forEach(x=>{const s=document.createElement('span');s.textContent=LABEL[x];el.querySelector('.deg').append(s)});return el}));
+    pmore.hidden=list.length<=shown;
+  }
+  render();
+
+  // events
+  const E=[['JAN',14,'Lecture','Winter lecture: what the oldest trees remember','7 p.m. · Halden Auditorium'],['JAN',16,'Athletics','Women\'s basketball vs. Pacific Coast','6 p.m. · Riverside Arena'],
+    ['JAN',18,'Arts','Northfork Symphony: winter concert','7:30 p.m. · Concert Hall'],['JAN',22,'Lecture','Building AI for every language','4 p.m. · Computing Center 101'],
+    ['JAN',24,'Arts','Student film festival','6 p.m. · Cinema Studies Theater'],['JAN',27,'Athletics','Track and field: indoor invitational','All day · Fieldhouse']];
+  const elist=document.getElementById('elist');let et='';
+  function renderE(){elist.replaceChildren(...E.filter(e=>!et||e[2]===et).map(([m,d,t,h,w])=>{const a=document.createElement('a');a.className='ev';a.href='#';a.style.textDecoration='none';a.innerHTML=`<div class="d"><small>${m}</small><b>${d}</b></div><div><h3></h3><p></p></div>`;a.querySelector('h3').textContent=h;a.querySelector('p').textContent=`${t} · ${w}`;return a}))}
+  document.getElementById('etabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;et=b.dataset.t;[...b.parentNode.children].forEach(c=>c.setAttribute('aria-selected',String(c===b)));renderE()});
+  renderE();
+
+  // reveal + count-up
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fmt=n=>n.toLocaleString('en-US');
+  const count=el=>{const end=+el.dataset.count,pre=el.dataset.prefix||'',suf=el.dataset.suffix||'';if(reduce){el.textContent=pre+fmt(end)+suf;return}
+    const t0=performance.now(),dur=1400;const step=t=>{const k=Math.min(1,(t-t0)/dur),v=Math.round(end*(1-Math.pow(1-k,3)));el.textContent=pre+fmt(v)+suf;if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)};
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');e.target.querySelectorAll('[data-count]').forEach(count);io.unobserve(e.target)}}),{threshold:.15});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+})();
+</script>
+</body>
+</html>
